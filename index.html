@@ -130,14 +130,29 @@ p.x i{font-style:italic}
 .mq-t span::after{content:'';width:4px;height:4px;background:var(--gold);transform:rotate(45deg)}
 @keyframes sl{to{transform:translate3d(-50%,0,0)}}
 
+/* ── PLATE: shared card language ── */
+.plate{position:relative;overflow:hidden;
+  background:linear-gradient(158deg,rgba(110,32,53,.38) 0%,rgba(20,10,14,.55) 64%);
+  border:1px solid rgba(201,162,39,.26);
+  transition:border-color .4s,transform .4s,box-shadow .4s}
+.plate::before{content:'';position:absolute;inset:7px;
+  border:1px solid rgba(201,162,39,.15);pointer-events:none;transition:border-color .4s}
+.plate:hover{border-color:rgba(201,162,39,.72);transform:translateY(-4px);
+  box-shadow:0 18px 38px -16px rgba(0,0,0,.8)}
+.plate:hover::before{border-color:rgba(201,162,39,.4)}
+.ghost{position:absolute;right:-6px;bottom:-30px;font-family:var(--d);
+  font-size:6.6rem;font-weight:700;font-style:italic;color:rgba(201,162,39,.11);
+  line-height:1;pointer-events:none;user-select:none}
+.rule{display:block;width:32px;height:1px;background:var(--gold);margin:11px 0 13px}
+
 /* ── BENEFITS ── */
-.bens{display:grid;grid-template-columns:1fr;border-top:1px solid rgba(201,162,39,.22);margin-top:28px}
-.ben{padding:20px 0;border-bottom:1px solid rgba(201,162,39,.22);
-  display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;transition:padding-left .35s}
-.ben:hover{padding-left:10px}
-.ben-n{font-family:var(--d);font-size:1.4rem;font-weight:700;font-style:italic;color:var(--gold);line-height:1}
-.ben h3{font-size:1.1rem;font-weight:600;margin-bottom:5px;line-height:1.25;letter-spacing:-.01em}
-.ben p{font-size:14px;line-height:1.68;margin:0;color:rgba(251,247,241,.58);max-width:50ch}
+.bens{display:grid;grid-template-columns:1fr;gap:14px;margin-top:30px}
+.ben{padding:26px 24px 30px}
+.ben-k{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 9px;position:relative;z-index:2}
+.ben h3{font-size:1.14rem;font-weight:600;line-height:1.26;letter-spacing:-.01em;
+  color:var(--cream);margin:0;position:relative;z-index:2}
+.ben p{font-size:13.8px;line-height:1.7;margin:0;color:rgba(251,247,241,.62);
+  max-width:40ch;position:relative;z-index:2}
 
 /* ── QUOTE ── */
 .qs{padding:48px 22px;display:flex;flex-direction:column;justify-content:center}
@@ -153,16 +168,20 @@ p.x i{font-style:italic}
 .rail::-webkit-scrollbar{height:3px}
 .rail::-webkit-scrollbar-thumb{background:var(--gold)}
 .rail::-webkit-scrollbar-track{background:rgba(201,162,39,.14)}
-.cd{flex:0 0 210px;scroll-snap-align:start;background:rgba(110,32,53,.3);
-  border:1px solid rgba(201,162,39,.26);padding:22px 18px 20px;aspect-ratio:3/4;
-  display:flex;flex-direction:column;transition:border-color .35s}
-.cd:hover{border-color:var(--gold)}
-.cd-n{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 11px}
-.cd h4{font-size:1.04rem;font-weight:600;line-height:1.24;color:var(--cream);margin:0;letter-spacing:-.01em}
-.cd-r{margin-top:auto;display:flex;flex-direction:column;gap:7px}
-.cd-r i{height:1px;background:rgba(240,226,198,.22);display:block}
-.cd-r i:nth-child(2){width:86%}.cd-r i:nth-child(3){width:93%}.cd-r i:nth-child(4){width:56%}
-.cd-d{font-family:var(--d);font-size:10.5px;font-style:italic;color:var(--gold-l);margin:12px 0 0}
+.cd{flex:0 0 250px;scroll-snap-align:start;padding:24px 22px 26px;
+  display:flex;flex-direction:column;min-height:310px}
+.cd-n{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  margin:0 0 9px;position:relative;z-index:2}
+.cd h4{font-size:1.1rem;font-weight:600;line-height:1.24;color:var(--cream);
+  margin:0;letter-spacing:-.01em;position:relative;z-index:2}
+.cd-l{list-style:none;padding:0;margin:0;position:relative;z-index:2;
+  display:flex;flex-direction:column;gap:9px}
+.cd-l li{font-family:var(--d);font-size:12.5px;font-style:italic;line-height:1.4;
+  color:rgba(251,247,241,.64);display:flex;align-items:baseline;gap:9px}
+.cd-l li::before{content:'';width:3px;height:3px;background:var(--gold);
+  transform:rotate(45deg);flex:none}
+.cd-d{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);
+  margin:auto 0 0;padding-top:16px;position:relative;z-index:2;opacity:.8}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);
   border-top:1px solid rgba(201,162,39,.22);border-bottom:1px solid rgba(201,162,39,.22);margin-top:24px}
@@ -233,7 +252,8 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 .sticky .btn{padding:13px 22px;font-size:10px;letter-spacing:.14em;flex:none;box-shadow:none}
 
 /* ── RESPONSIVE ── */
-@media(min-width:600px){.bens{grid-template-columns:1fr 1fr;column-gap:34px}}
+@media(min-width:600px){.bens{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.bens{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:900px){
   body{padding-bottom:0}
   .sticky{display:none}
@@ -348,14 +368,30 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     <p class="kick">What you will learn</p>
     <h2 class="t">Become More Than Beautiful.<br><em>Become Unforgettable.</em></h2>
     <div class="bens">
-      <article class="ben"><span class="ben-n">01</span><div><h3>Heal and Love Again</h3><p>Take down the walls, learn to trust again and stop carrying yesterday's heartbreak into tomorrow's relationship.</p></div></article>
-      <article class="ben"><span class="ben-n">02</span><div><h3>Understand Masculine Energy</h3><p>See how constant defensiveness, criticism and control quietly push a good man away.</p></div></article>
-      <article class="ben"><span class="ben-n">03</span><div><h3>Attract Intentional Men</h3><p>Spot a marriage-minded man, and tell real commitment apart from temporary attention.</p></div></article>
-      <article class="ben"><span class="ben-n">04</span><div><h3>Develop a Commanding Aura</h3><p>Dress with class, move with grace and speak with the kind of confidence people feel before you say a word.</p></div></article>
-      <article class="ben"><span class="ben-n">05</span><div><h3>Master Feminine Communication</h3><p>Say what you want, settle disagreements and earn his respect without turning every talk into a fight.</p></div></article>
-      <article class="ben"><span class="ben-n">06</span><div><h3>Melt His Heart</h3><p>Build real romance through your words, your cooking, your presence and the small things he remembers.</p></div></article>
-      <article class="ben"><span class="ben-n">07</span><div><h3>Elevate Your Social Presence</h3><p>Know where to go, what to wear and how your page online shapes what people assume about you.</p></div></article>
-      <article class="ben"><span class="ben-n">08</span><div><h3>Never Lose Yourself</h3><p>Keep your name, your ambitions, your money and your boundaries while loving him fully.</p></div></article>
+      <article class="plate ben"><span class="ghost">01</span>
+        <p class="ben-k">Healing</p><h3>Heal and Love Again</h3><span class="rule"></span>
+        <p>Take down the walls, learn to trust again and stop carrying yesterday's heartbreak into tomorrow's relationship.</p></article>
+      <article class="plate ben"><span class="ghost">02</span>
+        <p class="ben-k">Awareness</p><h3>Understand Masculine Energy</h3><span class="rule"></span>
+        <p>See how constant defensiveness, criticism and control quietly push a good man away.</p></article>
+      <article class="plate ben"><span class="ghost">03</span>
+        <p class="ben-k">Discernment</p><h3>Attract Intentional Men</h3><span class="rule"></span>
+        <p>Spot a marriage-minded man, and tell real commitment apart from temporary attention.</p></article>
+      <article class="plate ben"><span class="ghost">04</span>
+        <p class="ben-k">Presence</p><h3>Develop a Commanding Aura</h3><span class="rule"></span>
+        <p>Dress with class, move with grace and speak with the kind of confidence people feel before you say a word.</p></article>
+      <article class="plate ben"><span class="ghost">05</span>
+        <p class="ben-k">Words</p><h3>Master Feminine Communication</h3><span class="rule"></span>
+        <p>Say what you want, settle disagreements and earn his respect without turning every talk into a fight.</p></article>
+      <article class="plate ben"><span class="ghost">06</span>
+        <p class="ben-k">Attraction</p><h3>Melt His Heart</h3><span class="rule"></span>
+        <p>Build real romance through your words, your cooking, your presence and the small things he remembers.</p></article>
+      <article class="plate ben"><span class="ghost">07</span>
+        <p class="ben-k">Reputation</p><h3>Elevate Your Social Presence</h3><span class="rule"></span>
+        <p>Know where to go, what to wear and how your page online shapes what people assume about you.</p></article>
+      <article class="plate ben"><span class="ghost">08</span>
+        <p class="ben-k">Self-Respect</p><h3>Never Lose Yourself</h3><span class="rule"></span>
+        <p>Keep your name, your ambitions, your money and your boundaries while loving him fully.</p></article>
     </div>
   </div>
 </section>
@@ -376,14 +412,42 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     <h2 class="t">See Exactly What <em>You're Getting.</em></h2>
     <p class="x">Ninety lessons, arranged to take you from healing all the way to lasting love. One lesson a day, ten to fifteen minutes each.</p>
     <div class="rail">
-      <div class="cd"><p class="cd-n">Section One</p><h4>The Seven Transformational Powers</h4><div class="cd-r"><i></i><i></i><i></i><i></i></div><p class="cd-d">Framework</p></div>
-      <div class="cd"><p class="cd-n">Section Two</p><h4>The Masculine Energy Trap</h4><div class="cd-r"><i></i><i></i><i></i><i></i></div><p class="cd-d">Days 11–20</p></div>
-      <div class="cd"><p class="cd-n">Section Three</p><h4>Healing the Woman Within</h4><div class="cd-r"><i></i><i></i><i></i><i></i></div><p class="cd-d">Days 21–30</p></div>
-      <div class="cd"><p class="cd-n">Section Four</p><h4>Feminine Dressing &amp; Elegance</h4><div class="cd-r"><i></i><i></i><i></i><i></i></div><p class="cd-d">Days 31–40</p></div>
-      <div class="cd"><p class="cd-n">Section Five</p><h4>The Power of Her Words</h4><div class="cd-r"><i></i><i></i><i></i><i></i></div><p class="cd-d">Days 41–50</p></div>
-      <div class="cd"><p class="cd-n">Section Six</p><h4>Events, Dress Codes &amp; Presence</h4><div class="cd-r"><i></i><i></i><i></i><i></i></div><p class="cd-d">Days 51–60</p></div>
-      <div class="cd"><p class="cd-n">Section Seven</p><h4>Romance &amp; Attraction</h4><div class="cd-r"><i></i><i></i><i></i><i></i></div><p class="cd-d">Days 71–80</p></div>
-      <div class="cd"><p class="cd-n">Every lesson</p><h4>Practical Daily Exercises</h4><div class="cd-r"><i></i><i></i><i></i><i></i></div><p class="cd-d">Assignments</p></div>
+      <article class="plate cd"><span class="ghost">I</span>
+        <p class="cd-n">Part One</p><h4>The Awakening</h4><span class="rule"></span>
+        <ul class="cd-l"><li>Who Is the Woman in the Mirror?</li><li>The Forgotten Power of Femininity</li><li>Strong Woman or Difficult Partner?</li></ul>
+        <p class="cd-d">Days 1–10</p></article>
+      <article class="plate cd"><span class="ghost">II</span>
+        <p class="cd-n">Part Two</p><h4>The Masculine Energy Trap</h4><span class="rule"></span>
+        <ul class="cd-l"><li>Are You His Woman or His Competitor?</li><li>The Woman Who Must Win Every Argument</li><li>Softness With a Strong Backbone</li></ul>
+        <p class="cd-d">Days 11–20</p></article>
+      <article class="plate cd"><span class="ghost">III</span>
+        <p class="cd-n">Part Three</p><h4>Healing the Woman Within</h4><span class="rule"></span>
+        <ul class="cd-l"><li>The Little Girl Who Grew Up Too Quickly</li><li>What Heartbreak Did to Your Femininity</li><li>Letting Yourself Become Soft Again</li></ul>
+        <p class="cd-d">Days 21–30</p></article>
+      <article class="plate cd"><span class="ghost">IV</span>
+        <p class="cd-n">Part Four</p><h4>The Art of Feminine Presence</h4><span class="rule"></span>
+        <ul class="cd-l"><li>Looking Sexy or Looking Sophisticated</li><li>Walk Like a Woman Who Knows Her Worth</li><li>Your Body Language Speaks First</li></ul>
+        <p class="cd-d">Days 31–40</p></article>
+      <article class="plate cd"><span class="ghost">V</span>
+        <p class="cd-n">Part Five</p><h4>The Power of Her Words</h4><span class="rule"></span>
+        <ul class="cd-l"><li>Disagree Without Becoming Disagreeable</li><li>Correct Him Without Making Him Small</li><li>Say No With Grace and Authority</li></ul>
+        <p class="cd-d">Days 41–50</p></article>
+      <article class="plate cd"><span class="ghost">VI</span>
+        <p class="cd-n">Part Six</p><h4>The Woman the World Sees</h4><span class="rule"></span>
+        <ul class="cd-l"><li>Your Instagram Is Your Introduction</li><li>Serious Men or Collecting Admirers?</li><li>The Feminine Etiquette Code</li></ul>
+        <p class="cd-d">Days 51–60</p></article>
+      <article class="plate cd"><span class="ghost">VII</span>
+        <p class="cd-n">Part Seven</p><h4>Understanding the Male Heart</h4><span class="rule"></span>
+        <ul class="cd-l"><li>What Makes a Man Feel Valued?</li><li>A Boy for Fun or a Man for a Future</li><li>Does He Deserve the Woman You Are Becoming?</li></ul>
+        <p class="cd-d">Days 61–70</p></article>
+      <article class="plate cd"><span class="ghost">VIII</span>
+        <p class="cd-n">Part Eight</p><h4>The Art of Melting His Heart</h4><span class="rule"></span>
+        <ul class="cd-l"><li>Words That Melt His Heart</li><li>The Art of Flirting With Your Own Man</li><li>Become His Peace Without Losing Yours</li></ul>
+        <p class="cd-d">Days 71–80</p></article>
+      <article class="plate cd"><span class="ghost">IX</span>
+        <p class="cd-n">Part Nine</p><h4>The Woman He Never Wants to Lose</h4><span class="rule"></span>
+        <ul class="cd-l"><li>What Being Wife Material Really Means</li><li>Before You Marry, Is He Husband Material?</li><li>Some Men Are Not Worth Keeping</li></ul>
+        <p class="cd-d">Days 81–90</p></article>
     </div>
     <div class="stats">
       <div><b>90</b><span>Practical Lessons</span></div>
