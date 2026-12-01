@@ -171,14 +171,8 @@ p.x i{font-style:italic}
   letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l)}
 
 /* ── RAIL ── */
-.rail{display:flex;gap:12px;overflow-x:auto;padding:28px 0 14px;
-  scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(201,162,39,.14);
-  -webkit-overflow-scrolling:touch}
-.rail::-webkit-scrollbar{height:3px}
-.rail::-webkit-scrollbar-thumb{background:var(--gold)}
-.rail::-webkit-scrollbar-track{background:rgba(201,162,39,.14)}
-.cd{flex:0 0 250px;scroll-snap-align:start;padding:24px 22px 26px;
-  display:flex;flex-direction:column;min-height:310px}
+.rail{display:grid;grid-template-columns:1fr;gap:14px;margin-top:30px}
+.cd{padding:24px 22px 26px;display:flex;flex-direction:column}
 .cd-n{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
   margin:0 0 9px;position:relative;z-index:2}
 .cd h4{font-size:1.1rem;font-weight:600;line-height:1.24;color:var(--cream);
@@ -262,8 +256,8 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 .sticky .btn{padding:13px 22px;font-size:10px;letter-spacing:.14em;flex:none;box-shadow:none}
 
 /* ── RESPONSIVE ── */
-@media(min-width:600px){.bens{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.bens{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:600px){.bens,.rail{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.bens{grid-template-columns:repeat(4,1fr)}.rail{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){
   body{padding-bottom:0}
   .sticky{display:none}
@@ -365,7 +359,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 1 · RECOGNITION ═══ -->
 <section class="duo lite">
-  <div class="shot"><img src="img/pensive.webp" alt="A woman by the window, lost in thought" width="900" height="506" loading="lazy"></div>
+  <div class="shot"><img src="img/pensive.webp" alt="A woman by the window, lost in thought" width="900" height="506" decoding="async"></div>
   <div class="say">
     <p class="kick">I think I know you</p>
     <h2 class="t">You're the Strong One, <em>Aren't You?</em></h2>
@@ -377,7 +371,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 2 · THE TIREDNESS ═══ -->
 <section class="duo ox flip">
-  <div class="shot"><img src="img/hopeful.webp" alt="A woman smiling, looking toward the light" width="900" height="506" loading="lazy"></div>
+  <div class="shot"><img src="img/hopeful.webp" alt="A woman smiling, looking toward the light" width="900" height="506" decoding="async"></div>
   <div class="say">
     <p class="kick">And you are tired</p>
     <h2 class="t">Tired of Starting Over. <em>Again.</em></h2>
@@ -389,7 +383,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 3 · THE FUTURE ═══ -->
 <section class="duo lite2">
-  <div class="shot"><img src="img/poise.webp" alt="A woman standing confidently in a burgundy dress" width="700" height="1050" loading="lazy"></div>
+  <div class="shot"><img src="img/poise.webp" alt="A woman standing confidently in a burgundy dress" width="700" height="1050" decoding="async"></div>
   <div class="say">
     <p class="kick">Now picture this</p>
     <h2 class="t">Ninety Days From Now, You Could Be a <em>Different Woman.</em></h2>
@@ -404,7 +398,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 4 · THE SOLUTION ═══ -->
 <section class="duo ink flip">
-  <div class="shot"><img src="img/book-lifestyle.webp" alt="Counsellor Mrs. Jennifer beside the book" width="1000" height="562" loading="lazy"></div>
+  <div class="shot"><img src="img/book-lifestyle.webp" alt="Counsellor Mrs. Jennifer beside the book" width="1000" height="562" decoding="async"></div>
   <div class="say">
     <p class="kick">That is what this book is for</p>
     <h2 class="t">It's Time to Discover a <em>Different Kind of Power.</em></h2>
@@ -450,7 +444,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 6 · PIDGIN QUOTE ═══ -->
 <section class="duo wn">
-  <div class="shot"><img src="img/dinner.webp" alt="A couple sharing a candlelit dinner" width="900" height="600" loading="lazy"></div>
+  <div class="shot"><img src="img/dinner.webp" alt="A couple sharing a candlelit dinner" width="900" height="600" decoding="async"></div>
   <div class="qs">
     <blockquote>Fine girl, no be every man wey enter your DM want marry you. Learn to recognise the difference.</blockquote>
     <cite>Counsellor Mrs. Jennifer</cite>
@@ -511,7 +505,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 8 · OBJECTION ═══ -->
 <section class="duo lite flip">
-  <div class="shot"><img src="img/professional.webp" alt="A confident professional woman at her desk" width="860" height="645" loading="lazy"></div>
+  <div class="shot"><img src="img/professional.webp" alt="A confident professional woman at her desk" width="860" height="645" decoding="async"></div>
   <div class="say">
     <p class="kick">Let me be clear</p>
     <h2 class="t">This Is Not a Book Telling You to <em>Cook, Submit and Keep Quiet.</em></h2>
@@ -528,7 +522,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 9 · AMBITION ═══ -->
 <section class="duo ox">
-  <div class="shot"><img src="img/office.webp" alt="A woman working in a stylish home office" width="700" height="1050" loading="lazy"></div>
+  <div class="shot"><img src="img/office.webp" alt="A woman working in a stylish home office" width="700" height="1050" decoding="async"></div>
   <div class="say">
     <p class="kick">And about your ambition</p>
     <h2 class="t">You Can Build Your Life <em>and</em> Build a Love That Lasts.</h2>
@@ -539,7 +533,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 10 · ROMANCE ═══ -->
 <section class="duo lite2 flip">
-  <div class="shot"><img src="img/romance.webp" alt="A couple enjoying a romantic dinner" width="700" height="525" loading="lazy"></div>
+  <div class="shot"><img src="img/romance.webp" alt="A couple enjoying a romantic dinner" width="700" height="525" decoding="async"></div>
   <div class="say">
     <p class="kick">Remember this feeling</p>
     <h2 class="t">Remember What It Feels Like to Be <em>Chosen.</em></h2>
@@ -550,7 +544,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 11 · JOURNALING ═══ -->
 <section class="duo lite">
-  <div class="shot"><img src="img/journaling.webp" alt="A woman journaling in bed" width="700" height="933" loading="lazy"></div>
+  <div class="shot"><img src="img/journaling.webp" alt="A woman journaling in bed" width="700" height="933" decoding="async"></div>
   <div class="say">
     <p class="kick">How it works</p>
     <h2 class="t">Ten Minutes a Day. <em>A Notebook. That's All.</em></h2>
@@ -567,7 +561,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     <p class="x">Please don't wait for another heartbreak before you invest in yourself. Five thousand naira is less than you would spend on one outing. This is ninety days of work on the one relationship that decides all the others.</p>
     <div class="offer">
       <div class="offer-art">
-        <img src="img/book-offer.webp" alt="The Woman He Never Wants to Lose, complete illustrated handbook" width="860" height="645" loading="lazy">
+        <img src="img/book-offer.webp" alt="The Woman He Never Wants to Lose, complete illustrated handbook" width="860" height="645" decoding="async">
       </div>
       <div class="pc">
         <h3>The Woman He Never Wants to Lose</h3>
@@ -609,7 +603,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 14 · AUTHOR ═══ -->
 <section class="duo lite2 flip">
-  <div class="shot"><img src="img/elegance.webp" alt="Counsellor Mrs. Jennifer" width="700" height="525" loading="lazy"></div>
+  <div class="shot"><img src="img/elegance.webp" alt="Counsellor Mrs. Jennifer" width="700" height="525" decoding="async"></div>
   <div class="say">
     <p class="kick">The author</p>
     <h2 class="au-name">Counsellor Mrs. Jennifer</h2>
