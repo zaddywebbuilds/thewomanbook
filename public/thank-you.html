@@ -107,7 +107,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
     <p class="circle-k">One more thing</p>
     <h2>You don't have to do <em>the 90 days alone.</em></h2>
     <p class="circle-t">Once your copy has downloaded, join the private group of women working through the same lessons. Ask questions, share what is working, and keep yourself accountable.</p>
-    <a class="btn-alt" href="https://t.me/+eW5ENtrgluNiNGU0" target="_blank" rel="noopener noreferrer">Join the Telegram Group</a>
+    <a class="btn-alt" id="tg" href="https://t.me/+eW5ENtrgluNiNGU0" target="_blank" rel="noopener noreferrer">Join the Telegram Group</a>
   </section>
 
   <a class="back" href="/">Back to the book</a>
@@ -116,8 +116,14 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
 <script>
 (function(){
   "use strict";
+  // Single place to change the group invite; the markup below reads it too.
+  var TELEGRAM = "https://t.me/+eW5ENtrgluNiNGU0";
+
   var params = new URLSearchParams(location.search);
   var ref = params.get("ref") || "";
+
+  var groupLink = document.getElementById("tg");
+  if (groupLink) groupLink.setAttribute("href", TELEGRAM);
 
   var elState = document.getElementById("state");
   var elTitle = document.getElementById("title");
@@ -151,7 +157,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
     elState.textContent = "Not confirmed";
     elTitle.innerHTML = headline;
     elLead.textContent = detail;
-    elNote.innerHTML = 'If you were charged, contact <b>support</b> with your reference and we will send your copy straight away.';
+    elNote.innerHTML = 'If you were charged, send your reference to us in the <a href="' + TELEGRAM + '" target="_blank" rel="noopener noreferrer">Telegram group</a> and we will get your copy to you.';
   }
 
   if (!/^[A-Za-z0-9_-]{4,64}$/.test(ref)) {
@@ -175,7 +181,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
       elLead.textContent = "You've taken an intentional step towards your personal and relationship growth. Your handbook is ready.";
       elDl.setAttribute("href", res.body.download);
       elDl.hidden = false;
-      elNote.innerHTML = "Save the PDF to your device as soon as it downloads, so you always have it.<br><br>This link stays active for 24 hours. If you need it again, contact <b>support</b> with your reference.";
+      elNote.innerHTML = 'Save the PDF to your device as soon as it downloads, so you always have it.<br><br>This link stays active for 24 hours. If you need it again, ask in the <a href="' + TELEGRAM + '" target="_blank" rel="noopener noreferrer">Telegram group</a> with your reference.';
       document.getElementById("circle").hidden = false;
       trackPurchaseOnce(ref);
     })
