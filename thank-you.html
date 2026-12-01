@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcome to Your Next Chapter</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --ink:#140A0E;--ox:#3C1020;--wine:#6E2035;--gold:#C9A227;--gold-l:#E6CE89;
+  --blush:#F3E0D8;--cream:#FBF7F1;
+  --d:'Playfair Display',Georgia,serif;--s:'Jost',system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--ink);color:var(--cream);
+  font-family:var(--s);font-size:15.5px;font-weight:300;line-height:1.72;
+  -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;
+  padding-left:max(22px,env(safe-area-inset-left,0px));
+  padding-right:max(22px,env(safe-area-inset-right,0px));
+  padding-top:calc(40px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));
+  overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+
+.card{width:100%;max-width:560px;text-align:center;position:relative}
+.seal{width:62px;height:62px;margin:0 auto 26px;border:1px solid var(--gold);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--d);font-size:1.5rem;font-style:italic;color:var(--gold-l);position:relative}
+.seal::before{content:'';position:absolute;inset:5px;border:1px solid rgba(201,162,39,.3);border-radius:50%}
+.kick{font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 14px}
+h1{font-family:var(--d);font-size:clamp(2rem,7vw,3rem);font-weight:700;line-height:1.08;
+  letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--blush)}
+.lead{font-size:16px;line-height:1.8;color:rgba(251,247,241,.66);margin:0 auto 32px;max-width:44ch}
+.ref{font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(251,247,241,.4);margin:0 0 30px}
+.ref b{color:var(--gold-l);font-weight:500;letter-spacing:.08em}
+.btn{display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-l) 52%,var(--gold) 100%);
+  color:var(--ox);font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;
+  text-decoration:none;padding:19px 42px;border:0;cursor:pointer;
+  box-shadow:0 8px 26px -10px rgba(201,162,39,.7);transition:filter .3s,transform .3s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.rule{width:40px;height:1px;background:var(--gold);margin:34px auto}
+.note{font-size:12.5px;color:rgba(251,247,241,.46);line-height:1.75;margin:0 auto;max-width:42ch}
+.note b{color:var(--gold-l);font-weight:500}
+.note a{color:var(--gold-l);text-decoration:none}
+.note a:hover{text-decoration:underline}
+.back{display:inline-block;margin-top:28px;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(251,247,241,.4);text-decoration:none;transition:color .3s}
+.back:hover{color:var(--gold-l)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="seal">✦</div>
+  <p class="kick">Payment received</p>
+  <h1>Welcome to <em>Your Next Chapter.</em></h1>
+  <p class="lead">You've taken an intentional step towards your personal and relationship growth. Your handbook is ready.</p>
+  <p class="ref" id="ref" hidden>Reference <b id="ref-val"></b></p>
+
+  <a href="#" class="btn" id="dl">Download My Ebook</a>
+
+  <div class="rule"></div>
+
+  <p class="note">
+    Save the PDF to your device as soon as it downloads, so you always have it.<br><br>
+    A copy of this link has also been sent to your email. If it has not arrived in a few minutes, check your spam folder or contact <b>support</b> and we will send it again.
+  </p>
+
+  <a class="back" href="index.html">Back to the book</a>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var ref = new URLSearchParams(location.search).get("ref");
+  if (ref && /^[A-Za-z0-9_-]{4,64}$/.test(ref)) {
+    document.getElementById("ref-val").textContent = ref;
+    document.getElementById("ref").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

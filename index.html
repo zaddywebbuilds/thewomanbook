@@ -87,11 +87,20 @@ p.x i{font-style:italic}
 .ink p.x,.ox p.x,.wn p.x{color:rgba(251,247,241,.66)}
 .ink p.x b,.ox p.x b,.wn p.x b{color:var(--cream)}
 
-/* ── DUO: image whole + copy, flush, no crop ── */
+/* ── DUO: image whole + copy, flush, no crop ──
+   On wide screens the copy column is usually taller than a landscape
+   image, so the picture sits on a tinted mount that fills the column.
+   Nothing is cropped; the spare space reads as matting, not a gap. */
 .duo{display:grid;grid-template-columns:1fr;gap:0}
-.duo .shot{display:flex;align-items:center;justify-content:center;overflow:hidden}
-.duo .shot img{width:100%;height:auto}
+.duo .shot{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.duo .shot img{width:100%;height:auto;position:relative;z-index:2}
 .duo .say{padding:44px 22px;display:flex;flex-direction:column;justify-content:center}
+
+.lite .shot{background:linear-gradient(152deg,#F3E7DA 0%,#E7D4C4 100%)}
+.lite2 .shot{background:linear-gradient(152deg,#EFE1D2 0%,#E1CBB9 100%)}
+.ink .shot{background:linear-gradient(152deg,#251419 0%,#140A0E 100%)}
+.ox .shot{background:linear-gradient(152deg,#4C1628 0%,#2C0B17 100%)}
+.wn .shot{background:linear-gradient(152deg,#7E2740 0%,#52182C 100%)}
 
 /* ── HERO ── */
 .hero{background:var(--ink);color:var(--cream);
@@ -216,6 +225,7 @@ p.x i{font-style:italic}
 .inc li::before{content:'✦';color:var(--gold);font-size:9px}
 
 /* ── FAQ ── */
+.faq-wrap{display:grid;grid-template-columns:1fr;gap:0}
 .faq{margin-top:28px;border-top:1px solid rgba(201,162,39,.28)}
 .faq details{border-bottom:1px solid rgba(201,162,39,.28)}
 .faq summary{cursor:pointer;padding:20px 38px 20px 0;font-family:var(--d);font-size:1.1rem;
@@ -263,9 +273,51 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
   .duo{grid-template-columns:1fr 1fr}
   .duo .say{padding:68px 54px}
   .duo.flip .shot{order:2}
+  .duo .shot{padding:48px 42px}
+  .duo .shot img{box-shadow:0 20px 44px -16px rgba(20,10,14,.55)}
+  .duo .shot::after{content:'';position:absolute;inset:30px 24px;
+    border:1px solid rgba(201,162,39,.34);pointer-events:none;z-index:1}
   .qs{padding:68px 54px}
+  .faq-wrap{grid-template-columns:.8fr 1.2fr;gap:52px;align-items:start}
+  .faq-wrap .faq{margin-top:0}
+  .faq-head{position:sticky;top:34px}
   .offer{grid-template-columns:.9fr 1.1fr;gap:54px}
 }
+/* ── CHECKOUT MODAL ── */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,5,7,.9);
+  display:flex;align-items:center;justify-content:center;
+  padding:max(18px,env(safe-area-inset-left,0px));
+  padding-top:calc(18px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:420px;background:var(--ink);
+  border:1px solid rgba(201,162,39,.42);padding:30px 26px 28px;position:relative;
+  max-height:100%;overflow-y:auto}
+.sheet::before{content:'';position:absolute;inset:6px;border:1px solid rgba(201,162,39,.16);pointer-events:none}
+.sheet-x{position:absolute;top:12px;right:12px;width:30px;height:30px;z-index:3;
+  background:none;border:0;color:rgba(251,247,241,.5);font-size:22px;line-height:1;
+  cursor:pointer;font-family:var(--s);transition:color .25s}
+.sheet-x:hover{color:var(--gold-l)}
+.sheet h3{font-size:1.32rem;font-weight:700;color:var(--cream);margin:0 0 4px;position:relative;z-index:2}
+.sheet-sub{font-size:12px;color:rgba(251,247,241,.5);margin:0 0 22px;position:relative;z-index:2;line-height:1.6}
+.sheet-sub b{color:var(--gold-l);font-family:var(--d);font-size:1.3rem;font-weight:700;display:block;margin-top:6px}
+.fld{margin-bottom:15px;position:relative;z-index:2}
+.fld label{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:7px;font-weight:500}
+.fld input{width:100%;background:rgba(251,247,241,.05);border:1px solid rgba(201,162,39,.3);
+  color:var(--cream);font-family:var(--s);font-size:15px;font-weight:300;padding:13px 14px;
+  border-radius:0;transition:border-color .25s,background .25s}
+.fld input::placeholder{color:rgba(251,247,241,.3)}
+.fld input:focus{outline:0;border-color:var(--gold);background:rgba(251,247,241,.08)}
+.fld input[aria-invalid="true"]{border-color:#C9566B}
+.fld .err{display:block;font-size:11px;color:#E0899B;margin-top:6px;letter-spacing:.04em}
+.fld .err[hidden]{display:none}
+.sheet .btn{margin-top:6px}
+.sheet-note{font-size:10.5px;color:rgba(251,247,241,.38);text-align:center;
+  margin:14px 0 0;line-height:1.6;position:relative;z-index:2}
+.sheet-note span{color:var(--gold-l)}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .btn:hover{transform:none}
@@ -521,7 +573,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
         <h3>The Woman He Never Wants to Lose</h3>
         <p class="pc-f">Complete illustrated PDF handbook</p>
         <span class="pc-p">₦5,000</span>
-        <a href="#" class="btn w">Yes, I Want My Copy</a>
+        <a href="#" class="btn w" data-buy>Yes, I Want My Copy</a>
         <p class="pc-m">One-time payment · No subscription · Instant download</p>
         <ul class="inc">
           <li>100 illustrated pages</li>
@@ -536,9 +588,13 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <!-- ═══ 13 · FAQ ═══ -->
 <section class="lite pad" style="padding-block:56px">
-  <div class="hold-t">
-    <p class="kick">Before you decide</p>
-    <h2 class="t">Questions, <em>answered honestly.</em></h2>
+  <div class="hold">
+   <div class="faq-wrap">
+    <div class="faq-head">
+      <p class="kick">Before you decide</p>
+      <h2 class="t">Questions, <em>answered honestly.</em></h2>
+      <p class="x">If something here is still unclear, ask before you pay. You are welcome to take your time.</p>
+    </div>
     <div class="faq">
       <details><summary>Is this book only for single women?</summary><p class="faq-a">No. Whether you are single, dating, engaged or married, the lessons apply. If you are single, you adapt the romantic assignments to the standards you are setting for your next relationship.</p></details>
       <details><summary>Will I have to become submissive or give up my independence?</summary><p class="faq-a">No. The handbook is built on femininity, emotional maturity, healthy influence and keeping your own identity. Day 85 is specifically about never abandoning your financial independence.</p></details>
@@ -547,6 +603,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
       <details><summary>Does the book guarantee marriage?</summary><p class="faq-a">No, and you should be careful of anyone who promises that. It teaches practical personal and relationship skills. What you do with them, and who you choose, is yours.</p></details>
       <details><summary>How will I receive my ebook?</summary><p class="faq-a">After your payment is confirmed, you receive instructions to download your copy straight away.</p></details>
     </div>
+   </div>
   </div>
 </section>
 
@@ -574,8 +631,142 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 <div class="sticky">
   <div><small>Complete Ebook</small><b>₦5,000</b></div>
-  <a href="#buy" class="btn">Get Access</a>
+  <a href="#" class="btn" data-buy>Get Access</a>
 </div>
+
+<!-- ═══ CHECKOUT ═══ -->
+<div class="modal" id="checkout" hidden role="dialog" aria-modal="true" aria-labelledby="co-title">
+  <div class="sheet">
+    <button class="sheet-x" type="button" id="co-close" aria-label="Close checkout">&times;</button>
+    <h3 id="co-title">Get Your Copy</h3>
+    <p class="sheet-sub">The Woman He Never Wants to Lose <b>₦5,000</b></p>
+    <form id="co-form" novalidate>
+      <div class="fld">
+        <label for="co-name">Full name</label>
+        <input id="co-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+        <span class="err" id="co-name-err" hidden></span>
+      </div>
+      <div class="fld">
+        <label for="co-email">Email address</label>
+        <input id="co-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        <span class="err" id="co-email-err" hidden></span>
+      </div>
+      <div class="fld">
+        <label for="co-phone">WhatsApp number <span style="opacity:.55">(optional)</span></label>
+        <input id="co-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="080…">
+      </div>
+      <button class="btn w" type="submit" id="co-pay">Pay ₦5,000</button>
+      <span class="err" id="co-form-err" hidden style="text-align:center;display:block"></span>
+    </form>
+    <p class="sheet-note">Secured by <span>Paystack</span>. Card, bank transfer and USSD accepted.<br>Your download link is sent to the email above.</p>
+  </div>
+</div>
+
+<script src="https://js.paystack.co/v2/inline.js"></script>
+<script>
+(function(){
+  "use strict";
+  var PUBLIC_KEY = "pk_live_3cf98eddeae2340429c80504af83d8b0b9f09dfd";
+  var AMOUNT_KOBO = 500000; // NGN 5,000
+
+  var modal = document.getElementById("checkout");
+  var form  = document.getElementById("co-form");
+  var payBtn = document.getElementById("co-pay");
+  var lastFocus = null;
+
+  function openModal(e){
+    if (e) e.preventDefault();
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("co-name").focus();
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll("[data-buy]").forEach(function(el){
+    el.addEventListener("click", openModal);
+  });
+  document.getElementById("co-close").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  function setErr(id, msg){
+    var el = document.getElementById(id);
+    var input = document.getElementById(id.replace("-err",""));
+    el.textContent = msg || "";
+    el.hidden = !msg;
+    if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    setErr("co-form-err","");
+
+    var name  = form.name.value.trim();
+    var email = form.email.value.trim();
+    var phone = form.phone.value.trim();
+    var ok = true;
+
+    if (name.length < 2){ setErr("co-name-err","Please enter your name."); ok = false; }
+    else setErr("co-name-err","");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      setErr("co-email-err","Please enter a valid email address."); ok = false;
+    } else setErr("co-email-err","");
+
+    if (!ok) return;
+
+    if (typeof PaystackPop === "undefined"){
+      setErr("co-form-err","Payment could not load. Check your connection and try again.");
+      return;
+    }
+
+    payBtn.disabled = true;
+    payBtn.textContent = "Opening Paystack…";
+
+    var parts = name.split(/\s+/);
+    try {
+      new PaystackPop().newTransaction({
+        key: PUBLIC_KEY,
+        email: email,
+        amount: AMOUNT_KOBO,
+        currency: "NGN",
+        firstName: parts[0],
+        lastName: parts.slice(1).join(" "),
+        phone: phone,
+        metadata: {
+          custom_fields: [
+            { display_name: "Product", variable_name: "product", value: "The Woman He Never Wants to Lose" },
+            { display_name: "WhatsApp", variable_name: "whatsapp", value: phone || "not given" }
+          ]
+        },
+        onSuccess: function(tx){
+          window.location.href = "thank-you.html?ref=" + encodeURIComponent(tx.reference);
+        },
+        onCancel: function(){
+          payBtn.disabled = false;
+          payBtn.textContent = "Pay ₦5,000";
+        },
+        onError: function(){
+          payBtn.disabled = false;
+          payBtn.textContent = "Pay ₦5,000";
+          setErr("co-form-err","Payment could not start. Please try again.");
+        }
+      });
+    } catch (err) {
+      payBtn.disabled = false;
+      payBtn.textContent = "Pay ₦5,000";
+      setErr("co-form-err","Payment could not start. Please try again.");
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
