@@ -747,7 +747,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
           ]
         },
         onSuccess: function(tx){
-          window.location.href = "thank-you.html?ref=" + encodeURIComponent(tx.reference);
+          window.location.href = "/thank-you?ref=" + encodeURIComponent(tx.reference);
         },
         onCancel: function(){
           payBtn.disabled = false;

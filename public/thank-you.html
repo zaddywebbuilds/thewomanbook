@@ -60,32 +60,70 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
 </head>
 <body>
 <main class="card">
-  <div class="seal">✦</div>
-  <p class="kick">Payment received</p>
-  <h1>Welcome to <em>Your Next Chapter.</em></h1>
-  <p class="lead">You've taken an intentional step towards your personal and relationship growth. Your handbook is ready.</p>
+  <div class="seal" id="seal">✦</div>
+  <p class="kick" id="state">Confirming your payment…</p>
+  <h1 id="title">One moment, <em>please.</em></h1>
+  <p class="lead" id="lead">We're checking your payment with Paystack. This usually takes a second or two.</p>
   <p class="ref" id="ref" hidden>Reference <b id="ref-val"></b></p>
 
-  <a href="#" class="btn" id="dl">Download My Ebook</a>
+  <a href="#" class="btn" id="dl" hidden>Download My Ebook</a>
 
   <div class="rule"></div>
 
-  <p class="note">
-    Save the PDF to your device as soon as it downloads, so you always have it.<br><br>
-    A copy of this link has also been sent to your email. If it has not arrived in a few minutes, check your spam folder or contact <b>support</b> and we will send it again.
+  <p class="note" id="note">
+    Keep this tab open until the download appears.
   </p>
 
-  <a class="back" href="index.html">Back to the book</a>
+  <a class="back" href="/">Back to the book</a>
 </main>
 
 <script>
 (function(){
   "use strict";
-  var ref = new URLSearchParams(location.search).get("ref");
-  if (ref && /^[A-Za-z0-9_-]{4,64}$/.test(ref)) {
-    document.getElementById("ref-val").textContent = ref;
-    document.getElementById("ref").hidden = false;
+  var params = new URLSearchParams(location.search);
+  var ref = params.get("ref") || "";
+
+  var elState = document.getElementById("state");
+  var elTitle = document.getElementById("title");
+  var elLead  = document.getElementById("lead");
+  var elNote  = document.getElementById("note");
+  var elDl    = document.getElementById("dl");
+  var elSeal  = document.getElementById("seal");
+
+  function fail(headline, detail){
+    elSeal.textContent = "!";
+    elState.textContent = "Not confirmed";
+    elTitle.innerHTML = headline;
+    elLead.textContent = detail;
+    elNote.innerHTML = 'If you were charged, contact <b>support</b> with your reference and we will send your copy straight away.';
   }
+
+  if (!/^[A-Za-z0-9_-]{4,64}$/.test(ref)) {
+    fail("We couldn't find <em>your order.</em>", "This page needs a valid payment reference to unlock your download.");
+    return;
+  }
+
+  document.getElementById("ref-val").textContent = ref;
+  document.getElementById("ref").hidden = false;
+
+  fetch("/api/verify?reference=" + encodeURIComponent(ref))
+    .then(function(r){ return r.json().then(function(b){ return {ok: r.ok, body: b}; }); })
+    .then(function(res){
+      if (!res.ok || !res.body || !res.body.ok) {
+        fail("We couldn't confirm <em>that payment.</em>",
+             (res.body && res.body.error) || "Please try again in a moment.");
+        return;
+      }
+      elState.textContent = "Payment confirmed";
+      elTitle.innerHTML = "Welcome to <em>Your Next Chapter.</em>";
+      elLead.textContent = "You've taken an intentional step towards your personal and relationship growth. Your handbook is ready.";
+      elDl.setAttribute("href", res.body.download);
+      elDl.hidden = false;
+      elNote.innerHTML = "Save the PDF to your device as soon as it downloads, so you always have it.<br><br>This link stays active for 24 hours. If you need it again, contact <b>support</b> with your reference.";
+    })
+    .catch(function(){
+      fail("We couldn't reach <em>our server.</em>", "Check your connection and refresh this page.");
+    });
 })();
 </script>
 </body>

@@ -1,0 +1,15 @@
+# The product itself never belongs in the repo — this repo is public,
+# and anything committed here can be downloaded by anyone.
+# The PDF lives in Vercel Blob and is reached only through api/download.js.
+private/
+*.pdf
+
+# Secrets live in the Vercel dashboard, never on disk.
+.env
+.env.*
+!.env.example
+
+.vercel
+node_modules/
+.DS_Store
+Thumbs.db
