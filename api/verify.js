@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { reportPurchase } from "../lib/capi.js";
 
 // Paystack reports amounts in kobo. NGN 5,000 = 500000.
 const EXPECTED_KOBO = 500000;
@@ -60,10 +61,35 @@ export default async function handler(req, res) {
   const expiresAt = Date.now() + LINK_TTL_MS;
   const token = `${reference}.${expiresAt}.${signToken(reference, expiresAt, signingSecret)}`;
 
+  // Report the sale to Meta from here, where it is known to be real.
+  // Awaited so the serverless instance is not frozen mid-request, but a
+  // failure only gets logged: the buyer still gets their download.
+  const customer = tx.customer || {};
+  const proto = req.headers["x-forwarded-proto"] || "https";
+  const host = req.headers["x-forwarded-host"] || req.headers.host;
+
+  const capi = await reportPurchase({
+    req,
+    reference,
+    email: customer.email,
+    phone: customer.phone || tx.metadata?.whatsapp,
+    firstName: customer.first_name,
+    lastName: customer.last_name,
+    value: Number(tx.amount) / 100,
+    currency: tx.currency,
+    fbp: typeof req.query.fbp === "string" ? req.query.fbp : undefined,
+    fbc: typeof req.query.fbc === "string" ? req.query.fbc : undefined,
+    sourceUrl: `${proto}://${host}/thank-you`,
+  });
+
+  if (!capi.sent && capi.reason !== "no_token") {
+    console.error("Conversions API did not accept the purchase:", capi);
+  }
+
   res.setHeader("Cache-Control", "private, no-store");
   return res.status(200).json({
     ok: true,
     download: `/api/download?t=${encodeURIComponent(token)}`,
-    email: (tx.customer && tx.customer.email) || null,
+    email: customer.email || null,
   });
 }

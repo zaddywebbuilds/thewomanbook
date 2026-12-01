@@ -168,7 +168,19 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
   document.getElementById("ref-val").textContent = ref;
   document.getElementById("ref").hidden = false;
 
-  fetch("/api/verify?reference=" + encodeURIComponent(ref))
+  // The pixel drops _fbp on every visit and _fbc when the visitor
+  // arrived from an ad click. Passing them to the server is what lets
+  // Meta attribute the sale to the campaign that produced it.
+  function cookie(name){
+    var m = document.cookie.match("(^|; )" + name + "=([^;]*)");
+    return m ? decodeURIComponent(m[2]) : "";
+  }
+  var q = "/api/verify?reference=" + encodeURIComponent(ref);
+  var fbp = cookie("_fbp"), fbc = cookie("_fbc");
+  if (fbp) q += "&fbp=" + encodeURIComponent(fbp);
+  if (fbc) q += "&fbc=" + encodeURIComponent(fbc);
+
+  fetch(q)
     .then(function(r){ return r.json().then(function(b){ return {ok: r.ok, body: b}; }); })
     .then(function(res){
       if (!res.ok || !res.body || !res.body.ok) {
