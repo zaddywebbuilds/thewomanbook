@@ -1,0 +1,1153 @@
+<title>The Woman He Never Wants to Lose</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Jost:wght@300;400;500;600&display=swap">
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   THE WOMAN HE NEVER WANTS TO LOSE
+   Layout: full-bleed editorial. Oxblood + champagne gold + cream.
+   Photography leads; type overlaps it. Asymmetric splits throughout.
+   Single committed brand palette — same for every viewer.
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --ink:        #120A0D;
+  --oxblood:    #3D0F1E;
+  --wine:       #6B1F32;
+  --wine-lift:  #8A2B42;
+  --gold:       #C9A227;
+  --gold-lite:  #E3C87C;
+  --champagne:  #EFDFC0;
+  --blush:      #F2DED6;
+  --cream:      #FBF6EF;
+  --cream-warm: #F5ECE0;
+  --ink-soft:   #4A3B36;
+
+  --display: 'Playfair Display', Georgia, serif;
+  --sans: 'Jost', system-ui, -apple-system, sans-serif;
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: 72px;
+}
+
+img { display: block; max-width: 100%; }
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(22px, env(safe-area-inset-left, 0px));
+  padding-right: max(22px, env(safe-area-inset-right, 0px));
+}
+.wrap-tight {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: max(22px, env(safe-area-inset-left, 0px));
+  padding-right: max(22px, env(safe-area-inset-right, 0px));
+}
+
+section { padding-block: 76px; position: relative; }
+
+/* ───────── TYPE ───────── */
+h1, h2, h3, h4 { font-family: var(--display); margin: 0; text-wrap: balance; }
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.display {
+  font-size: clamp(2.3rem, 7.2vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+}
+.display em { font-style: italic; font-weight: 500; }
+
+h2.title {
+  font-size: clamp(2rem, 5.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+}
+h2.title em { font-style: italic; font-weight: 500; color: var(--wine); }
+
+.body-text {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  margin: 0 0 15px;
+  max-width: 50ch;
+}
+.body-text:last-child { margin-bottom: 0; }
+.body-text strong { font-weight: 500; color: var(--ink); }
+
+/* ───────── BUTTONS ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--wine);
+  color: #FFF;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 19px 42px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background .35s cubic-bezier(.2,.7,.3,1), transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s;
+  box-shadow: 0 10px 30px -10px rgba(107,31,50,.6);
+}
+.btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.22) 50%, transparent 80%);
+  transform: translateX(-130%);
+  transition: transform .7s cubic-bezier(.2,.7,.3,1);
+}
+.btn:hover { background: var(--wine-lift); transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(107,31,50,.7); }
+.btn:hover::after { transform: translateX(130%); }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lite) 50%, var(--gold) 100%);
+  color: var(--oxblood);
+  font-weight: 600;
+  box-shadow: 0 10px 30px -10px rgba(201,162,39,.65);
+}
+.btn-gold:hover { background: linear-gradient(135deg, var(--gold-lite) 0%, #F0DCA0 50%, var(--gold-lite) 100%); box-shadow: 0 18px 40px -12px rgba(201,162,39,.75); }
+
+.btn-block { display: flex; width: 100%; }
+
+/* ───────── HERO ───────── */
+.hero {
+  background: var(--ink);
+  color: var(--cream);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 54px);
+  padding-bottom: 0;
+  overflow: hidden;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -22%; right: -14%;
+  width: 78%; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(107,31,50,.65) 0%, rgba(61,15,30,.28) 42%, transparent 68%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  left: -20%; bottom: -30%;
+  width: 60%; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(201,162,39,.14) 0%, transparent 62%);
+  pointer-events: none;
+}
+.hero .wrap { position: relative; z-index: 2; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero .kicker { color: var(--gold-lite); }
+.hero .kicker::before { background: var(--gold-lite); }
+
+.hero h1 {
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.hero h1 em { color: var(--blush); }
+
+.hero-sub {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: rgba(251,246,239,.62);
+  max-width: 44ch;
+  margin: 0 0 32px;
+  font-weight: 300;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.hero-cost {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.hero-cost b {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold-lite);
+  letter-spacing: -0.015em;
+}
+.hero-cost span {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(251,246,239,.42);
+  margin-top: 7px;
+}
+
+.hero-micro {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251,246,239,.38);
+  margin: 0;
+}
+
+.hero-byline {
+  margin: 34px 0 0;
+  font-family: var(--display);
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(251,246,239,.5);
+}
+.hero-byline b { color: var(--gold-lite); font-style: normal; font-weight: 600; letter-spacing: .01em; }
+
+/* hero product */
+.hero-product {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 54px;
+}
+.hero-product img {
+  width: min(380px, 84%);
+  filter: drop-shadow(0 40px 60px rgba(0,0,0,.65));
+  position: relative; z-index: 2;
+}
+.hero-product::before {
+  content: '';
+  position: absolute;
+  width: min(330px, 74%);
+  aspect-ratio: 1;
+  border: 1px solid rgba(201,162,39,.4);
+  top: 8%; left: 50%;
+  transform: translateX(-56%);
+  z-index: 1;
+}
+
+/* hero stat bar */
+.hero-bar {
+  border-top: 1px solid rgba(201,162,39,.24);
+  background: rgba(0,0,0,.26);
+  position: relative; z-index: 2;
+}
+.hero-bar .wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.hero-bar div {
+  padding: 24px 8px;
+  text-align: center;
+  border-right: 1px solid rgba(201,162,39,.18);
+}
+.hero-bar div:last-child { border-right: none; }
+.hero-bar b {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  font-weight: 700;
+  color: var(--gold-lite);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hero-bar span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(251,246,239,.45);
+  margin-top: 9px;
+}
+
+/* ───────── MARQUEE ───────── */
+.marquee {
+  background: var(--oxblood);
+  border-block: 1px solid rgba(201,162,39,.22);
+  overflow: hidden;
+  padding: 17px 0;
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: slide 34s linear infinite;
+}
+.marquee-track span {
+  font-family: var(--display);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--champagne);
+  padding: 0 24px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: .82;
+}
+.marquee-track span::after {
+  content: '';
+  width: 4px; height: 4px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ───────── EDITORIAL SPLIT ───────── */
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 38px;
+  align-items: center;
+}
+.split-copy { min-width: 0; }
+
+.framed { position: relative; }
+.framed img {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+.framed::before {
+  content: '';
+  position: absolute;
+  inset: -14px -14px 14px 14px;
+  border: 1px solid var(--gold);
+  opacity: .5;
+  z-index: 1;
+}
+.framed.flip::before { inset: -14px 14px 14px -14px; }
+
+.pull {
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--wine);
+  margin: 30px 0 0;
+  padding-left: 24px;
+  border-left: 2px solid var(--gold);
+}
+
+/* ───────── DARK BAND ───────── */
+.dark {
+  background: var(--ink);
+  color: var(--cream);
+  overflow: hidden;
+}
+.dark::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 60%; aspect-ratio: 1;
+  background: radial-gradient(circle at 70% 20%, rgba(107,31,50,.5) 0%, transparent 62%);
+  pointer-events: none;
+}
+.dark .wrap, .dark .wrap-tight { position: relative; z-index: 2; }
+.dark h2.title { color: var(--cream); }
+.dark h2.title em { color: var(--blush); }
+.dark .body-text { color: rgba(251,246,239,.64); }
+.dark .body-text strong { color: var(--cream); }
+.dark .framed::before { border-color: rgba(201,162,39,.55); }
+
+.wine { background: var(--oxblood); color: var(--cream); overflow: hidden; }
+.wine::before {
+  content: '';
+  position: absolute;
+  bottom: -30%; left: -10%;
+  width: 55%; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(201,162,39,.16) 0%, transparent 65%);
+  pointer-events: none;
+}
+.wine .wrap, .wine .wrap-tight { position: relative; z-index: 2; }
+.wine h2.title { color: var(--cream); }
+.wine h2.title em { color: var(--gold-lite); }
+.wine .body-text { color: rgba(251,246,239,.66); }
+.wine .body-text strong { color: var(--cream); }
+
+/* ───────── BENEFITS ───────── */
+.benefit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 46px;
+  border-top: 1px solid rgba(201,162,39,.26);
+}
+.benefit {
+  padding: 28px 4px;
+  border-bottom: 1px solid rgba(201,162,39,.26);
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 18px;
+  align-items: start;
+  transition: background .4s, padding-left .4s;
+}
+.benefit:hover { background: rgba(201,162,39,.06); padding-left: 14px; }
+.benefit-n {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1;
+  opacity: .9;
+}
+.benefit h3 {
+  font-size: 1.22rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.benefit p {
+  font-size: 15px;
+  line-height: 1.72;
+  margin: 0;
+  color: rgba(251,246,239,.6);
+  max-width: 52ch;
+}
+
+/* ───────── FULL-BLEED QUOTE BREAK ───────── */
+.bleed {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  padding-block: 80px;
+  overflow: hidden;
+}
+.bleed img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.bleed::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(98deg, rgba(18,10,13,.93) 0%, rgba(18,10,13,.78) 42%, rgba(18,10,13,.35) 100%);
+  z-index: 1;
+}
+.bleed .wrap { position: relative; z-index: 2; }
+.bleed blockquote {
+  margin: 0;
+  max-width: 620px;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 4.4vw, 2.6rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.34;
+  color: var(--cream);
+  letter-spacing: -0.012em;
+}
+.bleed cite {
+  display: block;
+  margin-top: 26px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-style: normal;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-lite);
+}
+
+/* ───────── PREVIEW GALLERY ───────── */
+.rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 44px 0 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) rgba(201,162,39,.16);
+}
+.rail::-webkit-scrollbar { height: 3px; }
+.rail::-webkit-scrollbar-thumb { background: var(--gold); }
+.rail::-webkit-scrollbar-track { background: rgba(201,162,39,.16); }
+
+.card {
+  flex: 0 0 236px;
+  scroll-snap-align: start;
+  background: linear-gradient(170deg, rgba(107,31,50,.42), rgba(18,10,13,.72));
+  border: 1px solid rgba(201,162,39,.3);
+  padding: 26px 22px 24px;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .4s, transform .4s cubic-bezier(.2,.7,.3,1);
+}
+.card:hover { border-color: var(--gold); transform: translateY(-5px); }
+.card-n {
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 14px;
+}
+.card h4 {
+  font-size: 1.14rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cream);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.card-rules { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.card-rules i { height: 1px; background: rgba(239,223,192,.24); display: block; }
+.card-rules i:nth-child(2) { width: 88%; }
+.card-rules i:nth-child(3) { width: 94%; }
+.card-rules i:nth-child(4) { width: 58%; }
+.card-days {
+  font-family: var(--display);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--gold-lite);
+  margin: 14px 0 0;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 40px;
+  border-top: 1px solid rgba(201,162,39,.26);
+  border-bottom: 1px solid rgba(201,162,39,.26);
+}
+.stat-row div { padding: 30px 8px; text-align: center; border-right: 1px solid rgba(201,162,39,.18); }
+.stat-row div:last-child { border-right: none; }
+.stat-row b {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(2rem, 6.5vw, 3rem);
+  font-weight: 700;
+  color: var(--gold-lite);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-row span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(251,246,239,.45);
+  margin-top: 11px;
+}
+
+/* ───────── OBJECTION LINES ───────── */
+.lines { list-style: none; padding: 0; margin: 34px 0 0; }
+.lines li {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(201,162,39,.3);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  transition: padding-left .4s, color .4s;
+}
+.lines li:first-child { border-top: 1px solid rgba(201,162,39,.3); }
+.lines li:hover { padding-left: 10px; color: var(--wine); }
+.lines li::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.dark .lines li:hover, .wine .lines li:hover { color: var(--gold-lite); }
+
+/* ───────── COLLAGE ───────── */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 150px;
+  gap: 12px;
+  margin-top: 42px;
+}
+.collage figure { margin: 0; overflow: hidden; position: relative; }
+.collage img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.3,1); }
+.collage figure:hover img { transform: scale(1.06); }
+.collage figcaption {
+  position: absolute;
+  left: 14px; bottom: 12px;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  z-index: 2;
+  text-shadow: 0 1px 8px rgba(0,0,0,.8);
+}
+.collage figure::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(18,10,13,.68), transparent 48%);
+}
+.collage figure:nth-child(1) { grid-row: span 2; }
+.collage figure:nth-child(4) { grid-column: span 2; }
+
+/* ───────── OFFER ───────── */
+.offer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 46px;
+  align-items: center;
+  margin-top: 48px;
+}
+.offer-art { display: flex; justify-content: center; position: relative; }
+.offer-art img { width: min(330px, 80%); filter: drop-shadow(0 34px 52px rgba(0,0,0,.6)); position: relative; z-index: 2; }
+
+.price-card {
+  border: 1px solid rgba(201,162,39,.45);
+  padding: 38px 32px;
+  background: rgba(18,10,13,.42);
+  position: relative;
+}
+.price-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(201,162,39,.2);
+  pointer-events: none;
+}
+.price-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.price-fmt {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(251,246,239,.42);
+  margin: 0 0 26px;
+}
+.price-big {
+  font-family: var(--display);
+  font-size: clamp(3rem, 11vw, 4rem);
+  font-weight: 700;
+  color: var(--gold-lite);
+  line-height: 1;
+  display: block;
+  margin-bottom: 26px;
+  letter-spacing: -0.02em;
+}
+.price-micro {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(251,246,239,.4);
+  margin: 16px 0 0;
+  text-align: center;
+}
+.incl { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-direction: column; gap: 11px; }
+.incl li {
+  font-size: 14px;
+  color: rgba(251,246,239,.72);
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  font-weight: 300;
+}
+.incl li::before { content: '✦'; color: var(--gold); font-size: 10px; }
+
+/* ───────── FAQ ───────── */
+.faq { margin-top: 42px; border-top: 1px solid rgba(201,162,39,.3); }
+.faq details { border-bottom: 1px solid rgba(201,162,39,.3); }
+.faq summary {
+  cursor: pointer;
+  padding: 24px 42px 24px 0;
+  font-family: var(--display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  position: relative;
+  list-style: none;
+  line-height: 1.35;
+  transition: color .3s;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--wine); }
+.faq summary::after {
+  content: '';
+  position: absolute;
+  right: 6px; top: 50%;
+  width: 11px; height: 11px;
+  margin-top: -5px;
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  transform: rotate(45deg);
+  transition: transform .35s cubic-bezier(.2,.7,.3,1);
+}
+.faq details[open] summary::after { transform: rotate(-135deg); margin-top: -1px; }
+.faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.faq-a {
+  padding: 0 0 26px;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 58ch;
+}
+
+/* ───────── AUTHOR ───────── */
+.author {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 34px;
+  align-items: center;
+}
+.author-pic { position: relative; }
+.author-pic img { width: 100%; }
+.author-pic::before {
+  content: '';
+  position: absolute;
+  inset: -12px 12px 12px -12px;
+  border: 1px solid var(--gold);
+  opacity: .5;
+}
+.author-name { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 4px; }
+.author-role {
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 20px;
+  font-weight: 500;
+}
+
+/* ───────── FOOTER ───────── */
+footer {
+  background: var(--ink);
+  color: rgba(251,246,239,.44);
+  padding-block: 52px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.85;
+  font-weight: 300;
+}
+footer .mark {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--gold-lite);
+  margin: 0 0 6px;
+}
+.f-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+.f-links a {
+  color: rgba(251,246,239,.6);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color .3s;
+}
+.f-links a:hover { color: var(--gold-lite); }
+.legal { font-size: 11.5px; max-width: 580px; margin: 18px auto 0; opacity: .72; line-height: 1.75; }
+
+/* ───────── STICKY BAR ───────── */
+.sticky {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 60;
+  background: rgba(18,10,13,.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(201,162,39,.34);
+  padding-top: 11px;
+  padding-bottom: calc(11px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.sticky-txt { min-width: 0; line-height: 1.3; }
+.sticky-txt small {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(251,246,239,.44);
+}
+.sticky-txt b {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold-lite);
+}
+.sticky .btn { padding: 14px 24px; font-size: 10.5px; letter-spacing: .15em; flex-shrink: 0; box-shadow: none; }
+
+/* ───────── RESPONSIVE ───────── */
+@media (min-width: 620px) {
+  .benefit-grid { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .collage { grid-auto-rows: 190px; }
+}
+
+@media (min-width: 900px) {
+  section { padding-block: 108px; }
+  .hero { padding-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .hero-grid { grid-template-columns: 1.04fr .96fr; gap: 56px; }
+  .hero-product { padding-bottom: 72px; }
+  .split { grid-template-columns: 1fr 1fr; gap: 72px; }
+  .split.wide-img { grid-template-columns: 1.15fr .85fr; }
+  .split.wide-copy { grid-template-columns: .85fr 1.15fr; }
+  .flip-order { order: -1; }
+  .offer { grid-template-columns: .92fr 1.08fr; gap: 70px; }
+  .collage { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; }
+  .collage figure:nth-child(1) { grid-row: span 2; }
+  .collage figure:nth-child(4) { grid-column: span 2; }
+  .author { grid-template-columns: .42fr .58fr; gap: 58px; }
+  .card { flex: 0 0 262px; }
+  body { padding-bottom: 0; }
+  .sticky { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:hover, .card:hover { transform: none; }
+  .collage figure:hover img { transform: none; }
+}
+</style>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">For the woman who still believes in love</p>
+        <h1 class="display">You Deserve a Love That Lasts, Not Another Relationship That <em>Leaves You Broken.</em></h1>
+        <p class="hero-sub">Heal. Rediscover your feminine power. Attract intentional men and build lasting love without losing yourself.</p>
+
+        <div class="hero-cta-row">
+          <a href="#buy" class="btn btn-gold">Get My Copy Now</a>
+          <div class="hero-cost">
+            <b>₦5,000</b>
+            <span>One-time</span>
+          </div>
+        </div>
+        <p class="hero-micro">100 Illustrated Pages · 90 Practical Lessons · Instant Download</p>
+        <p class="hero-byline">By <b>Counsellor Mrs. Jennifer</b></p>
+      </div>
+
+      <div class="hero-product">
+        <img src="img/book-hero.jpg" alt="The Woman He Never Wants to Lose, hardcover edition by Counsellor Mrs. Jennifer" width="760" height="984">
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bar">
+    <div class="wrap">
+      <div><b>90</b><span>Lessons</span></div>
+      <div><b>7</b><span>Powers</span></div>
+      <div><b>100</b><span>Pages</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Presence</span><span>Words</span><span>Emotional Intelligence</span><span>Attraction</span><span>Nurturing</span><span>Influence</span><span>Self-Respect</span>
+    <span>Presence</span><span>Words</span><span>Emotional Intelligence</span><span>Attraction</span><span>Nurturing</span><span>Influence</span><span>Self-Respect</span>
+  </div>
+</div>
+
+<!-- ══════════════ RECOGNITION ══════════════ -->
+<section>
+  <div class="wrap">
+    <div class="split wide-img">
+      <div class="framed">
+        <img src="img/pensive.jpg" alt="A woman sitting by a window, deep in thought" width="900" height="506" loading="lazy">
+      </div>
+      <div class="split-copy">
+        <p class="kicker">Recognition</p>
+        <h2 class="title">You're Tired of Starting Over, <em>Aren't You?</em></h2>
+        <p class="body-text">The talking stages. The broken promises. The relationships you thought would lead to marriage.</p>
+        <p class="body-text">Giving your heart, only to end up disappointed again.</p>
+        <p class="body-text">Somewhere along the way, trusting became difficult, softness felt risky and loving again became frightening.</p>
+        <p class="body-text">Yet deep down, you still desire a mature man, genuine commitment and a beautiful marriage.</p>
+        <p class="pull">You haven't given up on love. You simply want to experience it differently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SOLUTION ══════════════ -->
+<section class="wine">
+  <div class="wrap">
+    <div class="split wide-copy">
+      <div class="split-copy">
+        <p class="kicker">The turning point</p>
+        <h2 class="title">It's Time to Discover a <em>Different Kind of Power.</em></h2>
+        <p class="body-text"><strong>A practical feminine development handbook</strong> that teaches you how to heal, become emotionally confident, develop magnetic presence and build meaningful relationships.</p>
+        <p class="body-text" style="font-family: var(--display); font-style: italic; font-size: 1.22rem; color: var(--gold-lite); line-height: 1.5; margin-top: 24px;">90 Practical Lessons. Seven Transformational Powers. One Remarkable Woman.</p>
+        <div style="margin-top: 34px;">
+          <a href="#buy" class="btn btn-gold">Start My Journey — ₦5,000</a>
+        </div>
+      </div>
+      <div class="framed flip">
+        <img src="img/book-lifestyle.jpg" alt="Counsellor Mrs. Jennifer beside the book in an elegant sitting room" width="1000" height="562" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BENEFITS ══════════════ -->
+<section class="dark">
+  <div class="wrap">
+    <p class="kicker">What you will learn</p>
+    <h2 class="title">Become More Than Beautiful.<br><em>Become Unforgettable.</em></h2>
+
+    <div class="benefit-grid">
+      <article class="benefit">
+        <span class="benefit-n">01</span>
+        <div><h3>Heal and Love Again</h3><p>Overcome emotional walls, rebuild trust and stop carrying yesterday's heartbreak into tomorrow's relationship.</p></div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-n">02</span>
+        <div><h3>Understand Masculine Energy</h3><p>Recognise how excessive defensiveness, criticism and dominance can affect romantic attraction.</p></div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-n">03</span>
+        <div><h3>Attract Intentional Men</h3><p>Recognise mature, marriage-minded men and distinguish genuine commitment from temporary attention.</p></div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-n">04</span>
+        <div><h3>Develop a Commanding Aura</h3><p>Master classy dressing, graceful movement, grooming, posture and confident speech.</p></div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-n">05</span>
+        <div><h3>Master Feminine Communication</h3><p>Express your desires, handle disagreements and inspire respect without unnecessary arguments.</p></div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-n">06</span>
+        <div><h3>Melt His Heart</h3><p>Build romantic connection through affectionate words, thoughtful meals, appearance and meaningful gestures.</p></div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-n">07</span>
+        <div><h3>Elevate Your Social Presence</h3><p>Discover events to attend, appropriate dress codes and how your online presence shapes first impressions.</p></div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-n">08</span>
+        <div><h3>Never Lose Yourself</h3><p>Maintain your identity, ambitions, financial independence, standards and boundaries while loving deeply.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ QUOTE BREAK ══════════════ -->
+<div class="bleed">
+  <img src="img/dinner.jpg" alt="A couple sharing a candlelit dinner" width="900" height="600" loading="lazy">
+  <div class="wrap">
+    <blockquote>Fine girl, no be every man wey enter your DM want marry you. Learn to recognise the difference.</blockquote>
+    <cite>Counsellor Mrs. Jennifer</cite>
+  </div>
+</div>
+
+<!-- ══════════════ PREVIEW ══════════════ -->
+<section class="dark">
+  <div class="wrap">
+    <p class="kicker">Proof of value</p>
+    <h2 class="title">See What You're Getting <em>Before You Buy.</em></h2>
+    <p class="body-text">Ninety lessons, organised into the sections that take you from healing to lasting love.</p>
+
+    <div class="rail">
+      <div class="card"><p class="card-n">Section One</p><h4>The Seven Transformational Powers</h4><div class="card-rules"><i></i><i></i><i></i><i></i></div><p class="card-days">Framework</p></div>
+      <div class="card"><p class="card-n">Section Two</p><h4>The Masculine Energy Trap</h4><div class="card-rules"><i></i><i></i><i></i><i></i></div><p class="card-days">Days 11–20</p></div>
+      <div class="card"><p class="card-n">Section Three</p><h4>Healing the Woman Within</h4><div class="card-rules"><i></i><i></i><i></i><i></i></div><p class="card-days">Days 21–30</p></div>
+      <div class="card"><p class="card-n">Section Four</p><h4>Feminine Dressing &amp; Elegance</h4><div class="card-rules"><i></i><i></i><i></i><i></i></div><p class="card-days">Days 31–40</p></div>
+      <div class="card"><p class="card-n">Section Five</p><h4>The Power of Her Words</h4><div class="card-rules"><i></i><i></i><i></i><i></i></div><p class="card-days">Days 41–50</p></div>
+      <div class="card"><p class="card-n">Section Six</p><h4>Events, Dress Codes &amp; Presence</h4><div class="card-rules"><i></i><i></i><i></i><i></i></div><p class="card-days">Days 51–60</p></div>
+      <div class="card"><p class="card-n">Section Seven</p><h4>Romance &amp; Attraction</h4><div class="card-rules"><i></i><i></i><i></i><i></i></div><p class="card-days">Days 71–80</p></div>
+      <div class="card"><p class="card-n">Every lesson</p><h4>Practical Daily Exercises</h4><div class="card-rules"><i></i><i></i><i></i><i></i></div><p class="card-days">Assignments</p></div>
+    </div>
+
+    <div class="stat-row">
+      <div><b>90</b><span>Practical Lessons</span></div>
+      <div><b>7</b><span>Transformational Powers</span></div>
+      <div><b>100</b><span>Illustrated Pages</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ OBJECTION ══════════════ -->
+<section>
+  <div class="wrap">
+    <div class="split wide-copy">
+      <div class="split-copy">
+        <p class="kicker">Let's be clear</p>
+        <h2 class="title">No, This Isn't Another Book Telling You to <em>Cook, Submit and Keep Quiet.</em></h2>
+        <ul class="lines">
+          <li>Soft without being weak.</li>
+          <li>Independent without shutting love out.</li>
+          <li>Affectionate without becoming desperate.</li>
+          <li>Influential without manipulating.</li>
+          <li>Deeply loved without abandoning yourself.</li>
+        </ul>
+      </div>
+      <div class="framed flip">
+        <img src="img/professional.jpg" alt="A confident professional woman at her desk" width="860" height="645" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FUTURE PACING ══════════════ -->
+<section class="wine">
+  <div class="wrap">
+    <p class="kicker">Your transformation</p>
+    <h2 class="title">Imagine the Woman <em>You Could Become.</em></h2>
+    <ul class="lines">
+      <li>A woman whose presence commands admiration.</li>
+      <li>Whose words carry warmth and respect.</li>
+      <li>Who recognises genuine love and knows how to build it.</li>
+      <li>Who desires marriage but refuses to settle for less than a healthy partnership.</li>
+    </ul>
+
+    <div class="collage">
+      <figure><img src="img/poise.jpg" alt="A woman in a burgundy dress in an elegant interior" width="700" height="1050" loading="lazy"><figcaption>Elegance</figcaption></figure>
+      <figure><img src="img/journaling.jpg" alt="A woman journaling in a softly lit bedroom" width="700" height="933" loading="lazy"><figcaption>Growth</figcaption></figure>
+      <figure><img src="img/office.jpg" alt="A woman working confidently in a stylish home office" width="700" height="1050" loading="lazy"><figcaption>Confidence</figcaption></figure>
+      <figure><img src="img/romance.jpg" alt="A couple enjoying a romantic dinner together" width="700" height="525" loading="lazy"><figcaption>Connection</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ OFFER ══════════════ -->
+<section class="dark" id="buy">
+  <div class="wrap">
+    <p class="kicker">Your next chapter</p>
+    <h2 class="title">Your Next Relationship Doesn't Have to <em>Repeat Your Last.</em></h2>
+    <p class="body-text">Don't wait for another heartbreak before investing in your emotional growth. Start learning how to love differently, choose wisely and become the woman you genuinely desire to be.</p>
+
+    <div class="offer">
+      <div class="offer-art">
+        <img src="img/book-offer.jpg" alt="The Woman He Never Wants to Lose, complete illustrated handbook" width="860" height="645" loading="lazy">
+      </div>
+
+      <div class="price-card">
+        <h3>The Woman He Never Wants to Lose</h3>
+        <p class="price-fmt">Complete illustrated PDF handbook</p>
+        <span class="price-big">₦5,000</span>
+        <a href="#" class="btn btn-gold btn-block">Yes, I Want My Copy</a>
+        <p class="price-micro">One-time payment · No subscription · Instant download</p>
+        <ul class="incl">
+          <li>100 illustrated pages</li>
+          <li>90 practical daily lessons</li>
+          <li>The seven-power framework</li>
+          <li>Day Zero self-assessment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<section>
+  <div class="wrap-tight">
+    <p class="kicker">Before you decide</p>
+    <h2 class="title">Questions, <em>answered honestly.</em></h2>
+    <div class="faq">
+      <details><summary>Is this book only for single women?</summary><p class="faq-a">No. It is suitable for single, dating, engaged and married women.</p></details>
+      <details><summary>Will I have to become submissive or give up my independence?</summary><p class="faq-a">No. The handbook emphasises femininity, emotional maturity, healthy influence and personal identity.</p></details>
+      <details><summary>Is this a physical book?</summary><p class="faq-a">No. It is a downloadable digital PDF.</p></details>
+      <details><summary>How much does it cost?</summary><p class="faq-a">A one-time payment of ₦5,000.</p></details>
+      <details><summary>Does the book guarantee marriage?</summary><p class="faq-a">No. It teaches practical personal and relationship skills, not guaranteed outcomes.</p></details>
+      <details><summary>How will I receive my ebook?</summary><p class="faq-a">After successful payment verification, you will receive instructions to access your digital copy.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AUTHOR ══════════════ -->
+<section style="background: var(--cream-warm);">
+  <div class="wrap">
+    <div class="author">
+      <div class="author-pic">
+        <img src="img/elegance.jpg" alt="Counsellor Mrs. Jennifer" width="700" height="525" loading="lazy">
+      </div>
+      <div>
+        <p class="kicker">The author</p>
+        <h2 class="author-name">Counsellor Mrs. Jennifer</h2>
+        <p class="author-role">Feminine Development</p>
+        <p class="body-text">Author of <em>The Woman He Never Wants to Lose</em>, writing on feminine confidence, emotional growth, self-worth and meaningful relationships.</p>
+        <p class="body-text" style="font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--wine); line-height: 1.6;">"My purpose in this handbook is to make personal and relationship development practical. Take what aligns with your values, question what does not, and seek qualified support when a concern requires individual care."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="wrap-tight">
+    <p class="mark">The Feminine Reset Collection</p>
+    <p style="margin:0; font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.6;">Counsellor Mrs. Jennifer</p>
+    <div class="f-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Refunds</a>
+      <a href="#">Support</a>
+    </div>
+    <p class="legal">This is an educational personal development guide. It is not a substitute for individual medical, psychological, legal or financial advice. No relationship technique guarantees love, fidelity, marriage or another person's behaviour.</p>
+    <p class="legal" style="margin-top:10px;">© 2026 Counsellor Mrs. Jennifer. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ══════════════ STICKY ══════════════ -->
+<div class="sticky">
+  <div class="sticky-txt">
+    <small>Complete Ebook</small>
+    <b>₦5,000</b>
+  </div>
+  <a href="#buy" class="btn btn-gold">Get Access</a>
+</div>
