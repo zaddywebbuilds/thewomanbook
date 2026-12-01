@@ -48,6 +48,21 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
 .btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
 .btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .rule{width:40px;height:1px;background:var(--gold);margin:34px auto}
+.circle{border:1px solid rgba(201,162,39,.4);padding:26px 24px;margin:30px 0 0;position:relative}
+.circle::before{content:'';position:absolute;inset:6px;border:1px solid rgba(201,162,39,.16);pointer-events:none}
+.circle p{position:relative;z-index:2}
+.circle-k{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:500}
+.circle h2{font-family:var(--d);font-size:1.3rem;font-weight:600;color:var(--cream);
+  margin:0 0 10px;line-height:1.3;position:relative;z-index:2}
+.circle h2 em{font-style:italic;color:var(--blush)}
+.circle-t{font-size:13.5px;color:rgba(251,247,241,.6);margin:0 0 20px;line-height:1.72}
+.btn-alt{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:transparent;color:var(--gold-l);border:1px solid var(--gold);
+  font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;
+  text-decoration:none;padding:15px 32px;cursor:pointer;position:relative;z-index:2;
+  transition:background .3s,color .3s}
+.btn-alt:hover{background:var(--gold);color:var(--ox)}
+.btn-alt:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .note{font-size:12.5px;color:rgba(251,247,241,.46);line-height:1.75;margin:0 auto;max-width:42ch}
 .note b{color:var(--gold-l);font-weight:500}
 .note a{color:var(--gold-l);text-decoration:none}
@@ -73,6 +88,13 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
   <p class="note" id="note">
     Keep this tab open until the download appears.
   </p>
+
+  <section class="circle" id="circle" hidden>
+    <p class="circle-k">One more thing</p>
+    <h2>You don't have to do <em>the 90 days alone.</em></h2>
+    <p class="circle-t">Once your copy has downloaded, join the private group of women working through the same lessons. Ask questions, share what is working, and keep yourself accountable.</p>
+    <a class="btn-alt" href="https://t.me/+eW5ENtrgluNiNGU0" target="_blank" rel="noopener noreferrer">Join the Telegram Group</a>
+  </section>
 
   <a class="back" href="/">Back to the book</a>
 </main>
@@ -120,6 +142,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
       elDl.setAttribute("href", res.body.download);
       elDl.hidden = false;
       elNote.innerHTML = "Save the PDF to your device as soon as it downloads, so you always have it.<br><br>This link stays active for 24 hours. If you need it again, contact <b>support</b> with your reference.";
+      document.getElementById("circle").hidden = false;
     })
     .catch(function(){
       fail("We couldn't reach <em>our server.</em>", "Check your connection and refresh this page.");

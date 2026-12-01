@@ -1,11 +1,13 @@
 import crypto from "node:crypto";
+import { get } from "@vercel/blob";
 
 const FILENAME = "The-Woman-He-Never-Wants-To-Lose.pdf";
+const BLOB_PATH = process.env.EBOOK_PATHNAME || "ebook.pdf";
 
 function safeEquals(a, b) {
   const left = Buffer.from(a);
   const right = Buffer.from(b);
-  // timingSafeEqual throws on a length mismatch, so check that first.
+  // timingSafeEqual throws on a length mismatch, so compare lengths first.
   return left.length === right.length && crypto.timingSafeEqual(left, right);
 }
 
@@ -19,9 +21,8 @@ export default async function handler(req, res) {
 
   const [reference, expiresRaw, signature] = parts;
   const signingSecret = process.env.DOWNLOAD_SIGNING_SECRET;
-  const ebookUrl = process.env.EBOOK_URL;
 
-  if (!signingSecret || !ebookUrl) {
+  if (!signingSecret) {
     return res.status(500).send("Downloads are not configured yet.");
   }
 
@@ -35,23 +36,29 @@ export default async function handler(req, res) {
     .update(`${reference}.${expiresAt}`)
     .digest("base64url");
 
+  // Signing covers reference and expiry together, so neither can be
+  // edited without invalidating the token.
   if (!safeEquals(signature, expected)) {
     return res.status(403).send("This download link is not valid.");
   }
 
-  // EBOOK_URL is read server-side only, so the storage location is never
-  // exposed to the buyer.
-  let upstream;
+  // The store is private: these bytes are readable only with the store
+  // token, which stays on the server. The buyer never sees a blob URL.
+  let result;
   try {
-    upstream = await fetch(ebookUrl);
+    result = await get(BLOB_PATH, {
+      access: "private",
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    });
   } catch {
     return res.status(502).send("The file is temporarily unavailable.");
   }
-  if (!upstream.ok) {
-    return res.status(502).send("The file is temporarily unavailable.");
+
+  if (!result) {
+    return res.status(404).send("The file could not be found.");
   }
 
-  const body = Buffer.from(await upstream.arrayBuffer());
+  const body = Buffer.from(await new Response(result.stream).arrayBuffer());
 
   res.setHeader("Content-Type", "application/pdf");
   res.setHeader("Content-Disposition", `attachment; filename="${FILENAME}"`);
