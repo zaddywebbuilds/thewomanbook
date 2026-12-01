@@ -1,7 +1,8 @@
 import crypto from "node:crypto";
 
-// Paystack reports amounts in kobo. NGN 5,000 = 500000.
-const EXPECTED_KOBO = 500000;
+// Paystack reports amounts in kobo. TEST MODE - NGN 200 = 20000.
+// Revert to 500000 with the live price.
+const EXPECTED_KOBO = 20000;
 const EXPECTED_CURRENCY = "NGN";
 const LINK_TTL_MS = 24 * 60 * 60 * 1000;
 
