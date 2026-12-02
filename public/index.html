@@ -690,6 +690,28 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 (function(){
   "use strict";
 
+  // Remember which ad brought her. Overwritten whenever she arrives
+  // with fresh campaign tags, kept when she returns with none, which is
+  // the usual last-non-direct model. Paystack then records it against
+  // the transaction, so the source survives independently of whatever
+  // Meta and TikTok each claim.
+  try {
+    var qs = new URLSearchParams(location.search);
+    var touch = {};
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
+      var v = qs.get(k);
+      if (v) touch[k] = v.slice(0, 120);
+    });
+    if (qs.get("fbclid")) touch.click = "fbclid";
+    if (qs.get("ttclid")) touch.click = "ttclid";
+    if (Object.keys(touch).length) {
+      localStorage.setItem("attribution", JSON.stringify(touch));
+    }
+  } catch (e) {
+    // Storage refused, or a malformed query string; attribution is
+    // lost for this visit but checkout is unaffected.
+  }
+
   // A stable per-browser id, which TikTok matches on as external_id.
   // Random and meaningless on its own: it identifies a browser across
   // visits, never a person.
@@ -771,6 +793,35 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
   }
 
+  // Only fields that actually have a value are sent, so a direct visit
+  // does not litter the Paystack record with blank source rows.
+  function buildCustomFields(phone){
+    var fields = [
+      { display_name: "Product", variable_name: "product", value: "The Woman He Never Wants to Lose" },
+      { display_name: "WhatsApp", variable_name: "whatsapp", value: phone || "not given" }
+    ];
+    var touch = {};
+    try { touch = JSON.parse(localStorage.getItem("attribution") || "{}"); } catch (e) {}
+
+    var labels = {
+      utm_source: "Source",
+      utm_medium: "Medium",
+      utm_campaign: "Campaign",
+      utm_content: "Ad",
+      utm_term: "Term",
+      click: "Click ID"
+    };
+    Object.keys(labels).forEach(function(k){
+      if (touch[k]) {
+        fields.push({ display_name: labels[k], variable_name: k, value: String(touch[k]) });
+      }
+    });
+    if (!touch.utm_source && !touch.click) {
+      fields.push({ display_name: "Source", variable_name: "utm_source", value: "direct or untagged" });
+    }
+    return fields;
+  }
+
   form.addEventListener("submit", function(e){
     e.preventDefault();
     setErr("co-form-err","");
@@ -832,12 +883,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
         firstName: parts[0],
         lastName: parts.slice(1).join(" "),
         phone: phone,
-        metadata: {
-          custom_fields: [
-            { display_name: "Product", variable_name: "product", value: "The Woman He Never Wants to Lose" },
-            { display_name: "WhatsApp", variable_name: "whatsapp", value: phone || "not given" }
-          ]
-        },
+        metadata: { custom_fields: buildCustomFields(phone) },
         onSuccess: function(tx){
           window.location.href = "/thank-you?ref=" + encodeURIComponent(tx.reference);
         },
