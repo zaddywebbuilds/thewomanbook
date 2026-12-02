@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
-import { reportPurchase } from "../lib/capi.js";
+import { reportPurchase as reportToMeta } from "../lib/capi.js";
+import { reportPurchase as reportToTikTok } from "../lib/tiktok.js";
 
 // Paystack reports amounts in kobo. NGN 5,000 = 500000.
 const EXPECTED_KOBO = 500000;
@@ -61,29 +62,47 @@ export default async function handler(req, res) {
   const expiresAt = Date.now() + LINK_TTL_MS;
   const token = `${reference}.${expiresAt}.${signToken(reference, expiresAt, signingSecret)}`;
 
-  // Report the sale to Meta from here, where it is known to be real.
+  // Report the sale from here, where it is known to be real.
   // Awaited so the serverless instance is not frozen mid-request, but a
   // failure only gets logged: the buyer still gets their download.
   const customer = tx.customer || {};
   const proto = req.headers["x-forwarded-proto"] || "https";
   const host = req.headers["x-forwarded-host"] || req.headers.host;
 
-  const capi = await reportPurchase({
+  const param = (name) => (typeof req.query[name] === "string" ? req.query[name] : undefined);
+  const shared = {
     req,
     reference,
     email: customer.email,
     phone: customer.phone || tx.metadata?.whatsapp,
-    firstName: customer.first_name,
-    lastName: customer.last_name,
     value: Number(tx.amount) / 100,
     currency: tx.currency,
-    fbp: typeof req.query.fbp === "string" ? req.query.fbp : undefined,
-    fbc: typeof req.query.fbc === "string" ? req.query.fbc : undefined,
     sourceUrl: `${proto}://${host}/thank-you`,
-  });
+  };
 
-  if (!capi.sent && capi.reason !== "no_token") {
-    console.error("Conversions API did not accept the purchase:", capi);
+  // Both networks are reported together rather than one after the
+  // other, so a slow or hanging call to one does not delay the buyer's
+  // download behind the other.
+  const [meta, tiktok] = await Promise.all([
+    reportToMeta({
+      ...shared,
+      firstName: customer.first_name,
+      lastName: customer.last_name,
+      fbp: param("fbp"),
+      fbc: param("fbc"),
+    }),
+    reportToTikTok({
+      ...shared,
+      ttclid: param("ttclid"),
+      ttp: param("ttp"),
+    }),
+  ]);
+
+  if (!meta.sent && meta.reason !== "no_token") {
+    console.error("Meta Conversions API did not accept the purchase:", meta);
+  }
+  if (!tiktok.sent && tiktok.reason !== "no_token") {
+    console.error("TikTok Events API did not accept the purchase:", tiktok);
   }
 
   res.setHeader("Cache-Control", "private, no-store");

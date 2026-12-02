@@ -202,6 +202,11 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
   if (fbp) q += "&fbp=" + encodeURIComponent(fbp);
   if (fbc) q += "&fbc=" + encodeURIComponent(fbc);
 
+  var ttp = cookie("_ttp"), ttclid = "";
+  try { ttclid = localStorage.getItem("ttclid") || ""; } catch (e) {}
+  if (ttp) q += "&ttp=" + encodeURIComponent(ttp);
+  if (ttclid) q += "&ttclid=" + encodeURIComponent(ttclid);
+
   fetch(q)
     .then(function(r){ return r.json().then(function(b){ return {ok: r.ok, body: b}; }); })
     .then(function(res){

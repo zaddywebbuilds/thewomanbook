@@ -680,6 +680,18 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 <script>
 (function(){
   "use strict";
+
+  // ttclid rides in on the URL when a visitor arrives from a TikTok ad
+  // and is gone by the time they reach the thank-you page, so it is
+  // kept here for the server to use when the sale is confirmed.
+  try {
+    var ttclid = new URLSearchParams(location.search).get("ttclid");
+    if (ttclid) localStorage.setItem("ttclid", ttclid);
+  } catch (e) {
+    // Storage can be refused in private browsing; attribution degrades
+    // but nothing else is affected.
+  }
+
   var PUBLIC_KEY = "pk_live_3cf98eddeae2340429c80504af83d8b0b9f09dfd";
   var AMOUNT_KOBO = 500000; // NGN 5,000
 
