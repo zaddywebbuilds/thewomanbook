@@ -191,11 +191,20 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
       };
       // Identify first where an address is known, so TikTok can match
       // the sale to a person; otherwise just report the event.
-      if (email && ttq.identify) {
-        sha256Hex(String(email).trim().toLowerCase()).then(function(hashed){
-          if (hashed) ttq.identify({ email: hashed });
+      var vid = "";
+      try { vid = localStorage.getItem("visitor_id") || ""; } catch (e) {}
+
+      if ((email || vid) && ttq.identify) {
+        Promise.all([
+          email ? sha256Hex(String(email).trim().toLowerCase()) : Promise.resolve(null),
+          vid ? sha256Hex(vid) : Promise.resolve(null)
+        ]).then(function(h){
+          var ident = {};
+          if (h[0]) ident.email = h[0];
+          if (h[1]) ident.external_id = h[1];
+          if (Object.keys(ident).length) ttq.identify(ident);
           fire();
-        });
+        }).catch(fire);
       } else {
         fire();
       }
@@ -230,10 +239,14 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
   if (fbp) q += "&fbp=" + encodeURIComponent(fbp);
   if (fbc) q += "&fbc=" + encodeURIComponent(fbc);
 
-  var ttp = cookie("_ttp"), ttclid = "";
+  var ttp = cookie("_ttp"), ttclid = "", visitorId = "";
   try { ttclid = localStorage.getItem("ttclid") || ""; } catch (e) {}
+  try { visitorId = localStorage.getItem("visitor_id") || ""; } catch (e) {}
   if (ttp) q += "&ttp=" + encodeURIComponent(ttp);
   if (ttclid) q += "&ttclid=" + encodeURIComponent(ttclid);
+  // Sent raw so the server hashes the same input the browser does,
+  // which is what makes the two reports agree.
+  if (visitorId) q += "&xid=" + encodeURIComponent(visitorId);
 
   fetch(q)
     .then(function(r){ return r.json().then(function(b){ return {ok: r.ok, body: b}; }); })

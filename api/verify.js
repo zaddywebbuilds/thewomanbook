@@ -95,6 +95,7 @@ export default async function handler(req, res) {
       ...shared,
       ttclid: param("ttclid"),
       ttp: param("ttp"),
+      externalId: param("xid"),
     }),
   ]);
 

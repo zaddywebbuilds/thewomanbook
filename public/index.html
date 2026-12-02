@@ -681,6 +681,20 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 (function(){
   "use strict";
 
+  // A stable per-browser id, which TikTok matches on as external_id.
+  // Random and meaningless on its own: it identifies a browser across
+  // visits, never a person.
+  try {
+    if (!localStorage.getItem("visitor_id")) {
+      var rid = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : String(Date.now()) + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("visitor_id", rid);
+    }
+  } catch (e) {
+    // Private browsing refuses storage; matching degrades, nothing breaks.
+  }
+
   // ttclid rides in on the URL when a visitor arrives from a TikTok ad
   // and is gone by the time they reach the thank-you page, so it is
   // kept here for the server to use when the sale is confirmed.
