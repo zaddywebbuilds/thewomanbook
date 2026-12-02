@@ -146,7 +146,20 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
   // Purchase is reported once per payment reference. The reference is
   // also sent as eventID, so if the Conversions API later reports the
   // same sale server-side, Meta collapses the two into one.
-  function trackPurchaseOnce(reference){
+  // TikTok asks for identifiers hashed in the browser before they are
+  // sent, so this does SHA-256 locally; the raw address never leaves.
+  function sha256Hex(text){
+    if (!(window.crypto && crypto.subtle)) return Promise.resolve(null);
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))
+      .then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf), function(b){
+          return b.toString(16).padStart(2, "0");
+        }).join("");
+      })
+      .catch(function(){ return null; });
+  }
+
+  function trackPurchaseOnce(reference, email){
     var key = "purchase_tracked_" + reference;
     try {
       if (localStorage.getItem(key)) return;
@@ -165,12 +178,27 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
     }, { eventID: reference });
 
     if (typeof ttq !== "undefined" && ttq.track) {
-      ttq.track("CompletePayment", {
-        content_name: "The Woman He Never Wants to Lose",
-        content_type: "product",
-        value: 5000,
-        currency: "NGN"
-      }, { event_id: reference });
+      var fire = function(){
+        ttq.track("Purchase", {
+          contents: [{
+            content_id: "the-woman-he-never-wants-to-lose",
+            content_type: "product",
+            content_name: "The Woman He Never Wants to Lose"
+          }],
+          value: 5000,
+          currency: "NGN"
+        }, { event_id: reference });
+      };
+      // Identify first where an address is known, so TikTok can match
+      // the sale to a person; otherwise just report the event.
+      if (email && ttq.identify) {
+        sha256Hex(String(email).trim().toLowerCase()).then(function(hashed){
+          if (hashed) ttq.identify({ email: hashed });
+          fire();
+        });
+      } else {
+        fire();
+      }
     }
   }
 
@@ -222,7 +250,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
       elDl.hidden = false;
       elNote.innerHTML = 'Save the PDF to your device as soon as it downloads, so you always have it.<br><br>This link stays active for 24 hours. If you need it again, ask in the <a href="' + TELEGRAM + '" target="_blank" rel="noopener noreferrer">Telegram group</a> with your reference.';
       document.getElementById("circle").hidden = false;
-      trackPurchaseOnce(ref);
+      trackPurchaseOnce(ref, res.body.email);
     })
     .catch(function(){
       fail("We couldn't reach <em>our server.</em>", "Check your connection and refresh this page.");

@@ -715,8 +715,11 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     }
     if (typeof ttq !== "undefined" && ttq.track) {
       ttq.track("InitiateCheckout", {
-        content_name: "The Woman He Never Wants to Lose",
-        content_type: "product",
+        contents: [{
+          content_id: "the-woman-he-never-wants-to-lose",
+          content_type: "product",
+          content_name: "The Woman He Never Wants to Lose"
+        }],
         value: 5000,
         currency: "NGN"
       });
