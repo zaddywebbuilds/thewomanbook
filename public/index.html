@@ -34,6 +34,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
   ttq.load('DC7TK2JC77U703IH2TV0');
   ttq.page();
+  ttq.track('ViewContent', {
+    contents: [{
+      content_id: 'the-woman-he-never-wants-to-lose',
+      content_type: 'product',
+      content_name: 'The Woman He Never Wants to Lose'
+    }],
+    value: 5000,
+    currency: 'NGN'
+  });
 }(window, document, 'ttq');
 </script>
 
@@ -787,6 +796,31 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
     payBtn.disabled = true;
     payBtn.textContent = "Opening Paystack…";
+
+    // Hash what she typed and keep only the digests. The thank-you page
+    // identifies her from these, so no raw address or number has to be
+    // sent back from the server to be hashed there.
+    if (window.crypto && crypto.subtle) {
+      var enc = new TextEncoder();
+      var toHex = function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return b.toString(16).padStart(2, "0");
+        }).join("");
+      };
+      var digits = phone.replace(/\D/g, "");
+      if (digits.indexOf("0") === 0 && digits.length === 11) digits = "234" + digits.slice(1);
+      Promise.all([
+        crypto.subtle.digest("SHA-256", enc.encode(email.toLowerCase())),
+        digits.length >= 10
+          ? crypto.subtle.digest("SHA-256", enc.encode("+" + digits))
+          : Promise.resolve(null)
+      ]).then(function (h) {
+        try {
+          localStorage.setItem("id_em", toHex(h[0]));
+          if (h[1]) localStorage.setItem("id_ph", toHex(h[1]));
+        } catch (e) {}
+      }).catch(function () {});
+    }
 
     var parts = name.split(/\s+/);
     try {
