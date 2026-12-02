@@ -665,20 +665,12 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     <p class="sheet-sub">The Woman He Never Wants to Lose <b>₦5,000</b></p>
     <form id="co-form" novalidate>
       <div class="fld">
-        <label for="co-name">Full name <span style="opacity:.55">(optional)</span></label>
-        <input id="co-name" name="name" type="text" autocomplete="name" placeholder="Your name">
-        <span class="err" id="co-name-err" hidden></span>
-      </div>
-      <div class="fld">
         <label for="co-email">Email address</label>
         <input id="co-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
         <span class="err" id="co-email-err" hidden></span>
       </div>
-      <div class="fld">
-        <label for="co-phone">WhatsApp number <span style="opacity:.55">(optional)</span></label>
-        <input id="co-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="080…">
-      </div>
       <button class="btn w" type="submit" id="co-pay">Pay ₦5,000</button>
+      <p style="font-size:11px;color:rgba(251,247,241,.45);text-align:center;margin:12px 0 0;line-height:1.6;position:relative;z-index:2">Your download link goes to this address.<br>Card, bank transfer or USSD on the next screen.</p>
       <span class="err" id="co-form-err" hidden style="text-align:center;display:block"></span>
     </form>
     <p class="sheet-note">Secured by <span>Paystack</span>. Card, bank transfer and USSD accepted.<br>Your download link is sent to the email above.</p>
@@ -750,7 +742,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    document.getElementById("co-name").focus();
+    document.getElementById("co-email").focus();
     if (typeof fbq === "function") {
       fbq("track", "InitiateCheckout", {
         content_name: "The Woman He Never Wants to Lose",
@@ -826,9 +818,11 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     e.preventDefault();
     setErr("co-form-err","");
 
-    var name  = form.name.value.trim();
+    // Only an email is collected now. Paystack needs nothing else, and
+    // every extra field was costing buyers before the payment screen.
+    var name  = "";
     var email = form.email.value.trim();
-    var phone = form.phone.value.trim();
+    var phone = "";
     var ok = true;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
