@@ -2,8 +2,9 @@ import crypto from "node:crypto";
 import { reportPurchase as reportToMeta } from "../lib/capi.js";
 import { reportPurchase as reportToTikTok } from "../lib/tiktok.js";
 
-// Paystack reports amounts in kobo. NGN 5,000 = 500000.
-const EXPECTED_KOBO = 500000;
+// Paystack reports amounts in kobo. TEST MODE - NGN 100 = 10000.
+// Live value is 500000.
+const EXPECTED_KOBO = 10000;
 const EXPECTED_CURRENCY = "NGN";
 const LINK_TTL_MS = 24 * 60 * 60 * 1000;
 
