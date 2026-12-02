@@ -22,6 +22,17 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1108248042070930&ev=PageView&noscript=1" alt=""></noscript>
+<!-- TikTok Pixel -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DACPLERC77U98E0UK5M0');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+
 <style>
 :root{
   --ink:#140A0E;--ox:#3C1020;--wine:#6E2035;--gold:#C9A227;--gold-l:#E6CE89;
@@ -136,7 +147,6 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
   // also sent as eventID, so if the Conversions API later reports the
   // same sale server-side, Meta collapses the two into one.
   function trackPurchaseOnce(reference){
-    if (typeof fbq !== "function") return;
     var key = "purchase_tracked_" + reference;
     try {
       if (localStorage.getItem(key)) return;
@@ -145,11 +155,23 @@ h1 em{font-style:italic;font-weight:500;color:var(--blush)}
       // Private browsing can refuse storage. Reporting the sale matters
       // more than the small risk of a double count on a manual refresh.
     }
-    fbq("track", "Purchase", {
+
+    // Each network is guarded on its own. One being blocked by an
+    // extension must not stop the other from reporting the sale.
+    if (typeof fbq === "function") fbq("track", "Purchase", {
       content_name: "The Woman He Never Wants to Lose",
       value: 5000,
       currency: "NGN"
     }, { eventID: reference });
+
+    if (typeof ttq !== "undefined" && ttq.track) {
+      ttq.track("CompletePayment", {
+        content_name: "The Woman He Never Wants to Lose",
+        content_type: "product",
+        value: 5000,
+        currency: "NGN"
+      }, { event_id: reference });
+    }
   }
 
   function fail(headline, detail){
