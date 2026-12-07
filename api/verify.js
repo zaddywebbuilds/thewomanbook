@@ -3,7 +3,7 @@ import { reportPurchase as reportToMeta } from "../lib/capi.js";
 import { reportPurchase as reportToTikTok } from "../lib/tiktok.js";
 
 // Paystack reports amounts in kobo. NGN 5,000 = 500000.
-const EXPECTED_KOBO = 30000;
+const EXPECTED_KOBO = 500000;
 const EXPECTED_CURRENCY = "NGN";
 const LINK_TTL_MS = 24 * 60 * 60 * 1000;
 
