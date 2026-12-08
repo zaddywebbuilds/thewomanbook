@@ -339,6 +339,8 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 .fld .err{display:block;font-size:11px;color:#E0899B;margin-top:6px;letter-spacing:.04em}
 .fld .err[hidden]{display:none}
 .sheet .btn{margin-top:6px}
+#co-pay{animation:pay-pulse 2.4s ease-in-out infinite}
+@keyframes pay-pulse{0%,100%{box-shadow:0 8px 26px -10px rgba(201,162,39,.7)}60%{box-shadow:0 8px 36px -4px rgba(201,162,39,1),0 0 0 6px rgba(201,162,39,.15)}}
 .sheet-note{font-size:10.5px;color:rgba(251,247,241,.38);text-align:center;
   margin:14px 0 0;line-height:1.6;position:relative;z-index:2}
 .sheet-note span{color:var(--gold-l)}
@@ -727,7 +729,14 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 <div class="modal" id="checkout" hidden role="dialog" aria-modal="true" aria-labelledby="co-title">
   <div class="sheet">
     <button class="sheet-x" type="button" id="co-close" aria-label="Close checkout">&times;</button>
-    <h3 id="co-title">Get Your Copy</h3>
+    <div style="background:linear-gradient(135deg,#6E2035,#3C1020);border-radius:8px;padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+      <span style="font-size:20px;flex-shrink:0">🔥</span>
+      <div style="flex:1">
+        <p style="margin:0;font-size:11px;color:rgba(251,247,241,.7);line-height:1.4">Price goes up to ₦10,000 on Friday. Offer ends in:</p>
+        <p id="co-countdown" style="margin:3px 0 0;font-size:18px;font-weight:700;color:#E6CE89;font-family:monospace;letter-spacing:.04em;line-height:1">--:--:--</p>
+      </div>
+    </div>
+    <h3 id="co-title">Get Your Copy Now</h3>
     <p class="sheet-sub">The Woman He Never Wants to Lose <b>₦5,000</b></p>
     <form id="co-form" novalidate>
       <div class="fld">
@@ -735,11 +744,11 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
         <input id="co-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
         <span class="err" id="co-email-err" hidden></span>
       </div>
-      <button class="btn w" type="submit" id="co-pay">Get My Copy · ₦5,000</button>
-      <p style="font-size:11px;color:rgba(251,247,241,.45);text-align:center;margin:12px 0 0;line-height:1.6;position:relative;z-index:2">Your download link goes to this address.<br>Card, bank transfer or USSD on the next screen.</p>
+      <button class="btn w" type="submit" id="co-pay" style="font-size:1rem;padding:18px;letter-spacing:.01em">Get My Copy · ₦5,000</button>
+      <p style="font-size:11px;color:rgba(251,247,241,.45);text-align:center;margin:10px 0 0;line-height:1.6;position:relative;z-index:2">Your download link goes to this address.<br>Card, bank transfer or USSD on the next screen.</p>
       <span class="err" id="co-form-err" hidden style="text-align:center;display:block"></span>
     </form>
-    <p class="sheet-note">Secured by <span>Paystack</span>. Card, bank transfer and USSD accepted.<br>Your download link is sent to the email above.</p>
+    <p class="sheet-note" style="margin-top:14px">🔒 Secured by <span>Paystack</span> · Card · Bank transfer · USSD<br>Download link sent to your email instantly.</p>
   </div>
 </div>
 
@@ -820,6 +829,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("co-email").focus();
+    ensurePaystack(function(){});
     if (typeof fbq === "function") {
       fbq("track", "InitiateCheckout", {
         content_name: "The Woman He Never Wants to Lose",
@@ -993,6 +1003,34 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     }
     }); // ensurePaystack
   });
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById("co-countdown");
+  if (!el) return;
+  function nextFriday() {
+    var d = new Date();
+    var daysUntil = (5 - d.getDay() + 7) % 7 || 7;
+    d.setDate(d.getDate() + daysUntil);
+    d.setHours(23, 59, 59, 0);
+    return d;
+  }
+  var target = nextFriday();
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) { target = nextFriday(); diff = target - Date.now(); }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    el.textContent = (d > 0 ? d + "d " : "") +
+      String(h).padStart(2,"0") + ":" +
+      String(m).padStart(2,"0") + ":" +
+      String(s).padStart(2,"0");
+  }
+  tick();
+  setInterval(tick, 1000);
 })();
 </script>
 
