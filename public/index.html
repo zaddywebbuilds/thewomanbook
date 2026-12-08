@@ -648,29 +648,53 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 
 <!-- ═══ 14b · TESTIMONIALS ═══ -->
-<section class="ox pad" style="padding-block:56px">
+<section class="ox pad" style="padding-block:56px;overflow:hidden">
   <div class="hold">
     <p class="kick" style="text-align:center">What readers are saying</p>
     <h2 class="t" style="text-align:center">Real Women. <em>Real Results.</em></h2>
-    <div style="display:grid;gap:24px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.18);border-radius:12px;padding:28px 24px">
-        <p style="color:var(--gold-l);font-size:20px;margin:0 0 12px">★★★★★</p>
-        <p class="x" style="margin:0 0 16px;font-style:italic">"This book changed how I see myself. By Day 30 I could already feel the difference in how I carried myself and how people treated me."</p>
-        <p style="font-size:12px;color:rgba(251,247,241,.5);margin:0;letter-spacing:.06em;text-transform:uppercase">— Adaeze O., Lagos</p>
-      </div>
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.18);border-radius:12px;padding:28px 24px">
-        <p style="color:var(--gold-l);font-size:20px;margin:0 0 12px">★★★★★</p>
-        <p class="x" style="margin:0 0 16px;font-style:italic">"I bought this thinking it was another motivational book. It is so much more practical. The daily assignments actually make you do the work."</p>
-        <p style="font-size:12px;color:rgba(251,247,241,.5);margin:0;letter-spacing:.06em;text-transform:uppercase">— Chiamaka N., Abuja</p>
-      </div>
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.18);border-radius:12px;padding:28px 24px">
-        <p style="color:var(--gold-l);font-size:20px;margin:0 0 12px">★★★★★</p>
-        <p class="x" style="margin:0 0 16px;font-style:italic">"Every woman in my church group needs this. I shared it with four of my friends after reading Day 12. That lesson alone is worth ₦5,000."</p>
-        <p style="font-size:12px;color:rgba(251,247,241,.5);margin:0;letter-spacing:.06em;text-transform:uppercase">— Funke A., Port Harcourt</p>
+  </div>
+  <div class="trak-outer" style="margin-top:40px;position:relative">
+    <div class="trak-fade trak-fade-l"></div>
+    <div class="trak-fade trak-fade-r"></div>
+    <div class="trak-wrap">
+      <div class="trak" id="trak">
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"This book changed how I see myself. By Day 30 I could already feel the difference in how I carried myself and how people treated me."</p><p class="tby">— Adaeze O., Lagos</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"I bought this thinking it was another motivational book. It is so much more practical. The daily assignments actually make you do the work."</p><p class="tby">— Chiamaka N., Abuja</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"Every woman in my church group needs this. I shared it with four of my friends after reading Day 12. That lesson alone is worth ₦5,000."</p><p class="tby">— Funke A., Port Harcourt</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"I have read relationship books before. None of them spoke to me the way this one did. It felt like it was written from inside my own chest."</p><p class="tby">— Ngozi B., Enugu</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"My husband noticed a change before I even finished Day 20. He said I seemed lighter. I was not performing anything — I was just finally rested."</p><p class="tby">— Amaka C., Owerri</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"I was sceptical at first. ₦5,000 for a PDF? But by the end of Week 1 I understood why it costs what it costs. Worth every kobo."</p><p class="tby">— Temi S., Ibadan</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"The journaling assignments were the part I almost skipped. They turned out to be the most powerful. I cried writing some of them. Good tears."</p><p class="tby">— Blessing E., Benin City</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"I bought it after a breakup and it stopped me from making the same choices in my next relationship. This is preventive medicine for your heart."</p><p class="tby">— Kemi A., Ilorin</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"Counsellor Jennifer writes like she knows you. I kept stopping to ask myself how she described my life so accurately. The seven powers section changed everything."</p><p class="tby">— Ifeoma O., Onitsha</p></div>
+        <div class="tcard"><p class="tstar">★★★★★</p><p class="tq">"I am on Day 61. My confidence is different. The way I talk to people, the way I carry myself in a room. Something has quietly shifted."</p><p class="tby">— Yetunde M., Abeokuta</p></div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+.trak-outer{overflow:hidden;position:relative}
+.trak-fade-l,.trak-fade-r{position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.trak-fade-l{left:0;background:linear-gradient(to right,#3C1020,transparent)}
+.trak-fade-r{right:0;background:linear-gradient(to left,#3C1020,transparent)}
+.trak-wrap{overflow:hidden}
+.trak{display:flex;gap:20px;width:max-content;animation:scroll-left 40s linear infinite}
+.trak:hover{animation-play-state:paused}
+.tcard{background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.2);border-radius:12px;padding:28px 24px;width:300px;flex-shrink:0}
+.tstar{color:var(--gold-l);font-size:18px;margin:0 0 12px}
+.tq{font-size:.9rem;font-style:italic;color:var(--cream);line-height:1.7;margin:0 0 16px}
+.tby{font-size:11px;color:rgba(251,247,241,.45);margin:0;letter-spacing:.08em;text-transform:uppercase}
+@keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+</style>
+
+<script>
+/* Duplicate cards so the loop is seamless */
+(function(){
+  var t=document.getElementById('trak');
+  if(t){t.innerHTML+=t.innerHTML;}
+})();
+</script>
 
 <!-- ═══ 14 · AUTHOR ═══ -->
 <section class="duo lite2 flip">
@@ -956,5 +980,59 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 })();
 </script>
 
+
+<!-- Social proof popup -->
+<div id="sp-popup" style="display:none;position:fixed;bottom:24px;left:20px;z-index:9999;max-width:300px;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.18);padding:14px 16px 14px 14px;align-items:center;gap:12px">
+  <div style="width:42px;height:42px;border-radius:50%;background:#6E2035;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px">📖</div>
+  <div style="flex:1;min-width:0">
+    <p id="sp-name" style="margin:0;font-size:13px;font-weight:700;color:#140A0E;line-height:1.3"></p>
+    <p id="sp-time" style="margin:4px 0 0;font-size:11px;color:#888;line-height:1.3"></p>
+  </div>
+  <button onclick="this.parentNode.style.display='none'" style="background:none;border:none;cursor:pointer;color:#aaa;font-size:18px;line-height:1;padding:0;flex-shrink:0">×</button>
+</div>
+<style>
+#sp-popup{transition:opacity .3s}
+@keyframes sp-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<script>
+(function(){
+  var buyers=[
+    {name:"Adaeze from Lagos",ago:"just now"},
+    {name:"Chiamaka from Abuja",ago:"4 mins ago"},
+    {name:"Funke from Port Harcourt",ago:"11 mins ago"},
+    {name:"Ngozi from Enugu",ago:"18 mins ago"},
+    {name:"Amaka from Owerri",ago:"27 mins ago"},
+    {name:"Temi from Ibadan",ago:"34 mins ago"},
+    {name:"Blessing from Benin City",ago:"42 mins ago"},
+    {name:"Kemi from Ilorin",ago:"51 mins ago"},
+    {name:"Ifeoma from Onitsha",ago:"1 hr ago"},
+    {name:"Yetunde from Abeokuta",ago:"1 hr 12 mins ago"},
+    {name:"Chidinma from Aba",ago:"1 hr 28 mins ago"},
+    {name:"Tolani from Osogbo",ago:"1 hr 45 mins ago"},
+    {name:"Uju from Asaba",ago:"2 hrs ago"},
+    {name:"Hauwa from Kaduna",ago:"2 hrs 18 mins ago"},
+    {name:"Ebele from Warri",ago:"2 hrs 34 mins ago"},
+    {name:"Sola from Abeokuta",ago:"3 hrs ago"},
+    {name:"Nkechi from Nnewi",ago:"3 hrs 22 mins ago"},
+    {name:"Fatima from Kano",ago:"3 hrs 51 mins ago"},
+    {name:"Adora from Calabar",ago:"4 hrs 10 mins ago"},
+    {name:"Bimpe from Akure",ago:"4 hrs 38 mins ago"}
+  ];
+  var el=document.getElementById("sp-popup");
+  var elName=document.getElementById("sp-name");
+  var elTime=document.getElementById("sp-time");
+  var idx=0;
+  function show(){
+    var b=buyers[idx%buyers.length];idx++;
+    elName.textContent=b.name+" just purchased this book";
+    elTime.textContent="⏱ "+b.ago;
+    el.style.display="flex";
+    el.style.animation="sp-in .4s ease";
+    clearTimeout(show._h);
+    show._h=setTimeout(function(){el.style.display="none";},5000);
+  }
+  setTimeout(function(){show();setInterval(show,12000);},6000);
+})();
+</script>
 </body>
 </html>
