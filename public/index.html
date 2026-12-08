@@ -998,18 +998,72 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
 
 <!-- Social proof popup -->
-<div id="sp-popup" style="display:none;position:fixed;bottom:24px;left:20px;z-index:9999;max-width:300px;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.18);padding:14px 16px 14px 14px;align-items:center;gap:12px">
-  <div style="width:42px;height:42px;border-radius:50%;background:#6E2035;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px">📖</div>
-  <div style="flex:1;min-width:0">
-    <p id="sp-name" style="margin:0;font-size:13px;font-weight:700;color:#140A0E;line-height:1.3"></p>
-    <p id="sp-time" style="margin:4px 0 0;font-size:11px;color:#888;line-height:1.3"></p>
-  </div>
-  <button onclick="this.parentNode.style.display='none'" style="background:none;border:none;cursor:pointer;color:#aaa;font-size:18px;line-height:1;padding:0;flex-shrink:0">×</button>
-</div>
 <style>
-#sp-popup{transition:opacity .3s}
-@keyframes sp-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+#sp-popup{
+  display:none;position:fixed;bottom:20px;left:16px;z-index:9999;
+  width:296px;border-radius:16px;overflow:hidden;
+  box-shadow:0 12px 40px rgba(20,10,14,.22),0 2px 8px rgba(20,10,14,.12);
+  animation:sp-in .45s cubic-bezier(.22,.68,0,1.2);
+}
+#sp-popup .sp-bar{
+  height:3px;background:linear-gradient(90deg,#C9A227,#6E2035,#C9A227);
+  background-size:200% 100%;animation:sp-shimmer 3s linear infinite;
+}
+#sp-popup .sp-body{
+  background:linear-gradient(135deg,#2a0d18 0%,#3C1020 60%,#1a0810 100%);
+  border:1px solid rgba(201,162,39,.25);border-top:none;
+  padding:14px 14px 14px 12px;display:flex;align-items:center;gap:12px;
+}
+#sp-popup .sp-cover{
+  width:48px;height:62px;border-radius:6px;object-fit:cover;flex-shrink:0;
+  box-shadow:0 3px 12px rgba(0,0,0,.5),0 0 0 1px rgba(201,162,39,.3);
+}
+#sp-popup .sp-text{flex:1;min-width:0}
+#sp-popup .sp-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(201,162,39,.15);border:1px solid rgba(201,162,39,.35);
+  border-radius:4px;padding:2px 7px;
+  font-size:9.5px;font-weight:600;color:#C9A227;letter-spacing:.05em;text-transform:uppercase;
+  margin-bottom:5px;
+}
+#sp-popup .sp-badge svg{width:9px;height:9px}
+#sp-popup .sp-name{margin:0;font-size:12.5px;font-weight:600;color:#FBF7F1;line-height:1.35}
+#sp-popup .sp-time{margin:3px 0 0;font-size:10.5px;color:rgba(251,247,241,.45);line-height:1.3}
+#sp-popup .sp-close{
+  background:none;border:none;cursor:pointer;color:rgba(251,247,241,.3);
+  font-size:17px;line-height:1;padding:0 0 0 6px;flex-shrink:0;
+  align-self:flex-start;margin-top:-2px;
+}
+#sp-popup .sp-close:hover{color:rgba(251,247,241,.7)}
+@keyframes sp-shimmer{0%{background-position:0% 0}100%{background-position:200% 0}}
+@keyframes sp-in{
+  0%{opacity:0;transform:translateX(-20px) scale(.95)}
+  100%{opacity:1;transform:translateX(0) scale(1)}
+}
+@keyframes sp-out{
+  0%{opacity:1;transform:translateX(0)}
+  100%{opacity:0;transform:translateX(-16px)}
+}
 </style>
+<div id="sp-popup">
+  <div class="sp-bar"></div>
+  <div class="sp-body">
+    <img class="sp-cover" src="img/book-hero.webp" alt="book">
+    <div class="sp-text">
+      <div class="sp-badge">
+        <svg viewBox="0 0 10 10" fill="none" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg>
+        Verified Purchase
+      </div>
+      <p id="sp-name" class="sp-name"></p>
+      <p id="sp-time" class="sp-time"></p>
+    </div>
+    <button class="sp-close" onclick="
+      var p=document.getElementById('sp-popup');
+      p.style.animation='sp-out .3s ease forwards';
+      setTimeout(function(){p.style.display='none';p.style.animation='';},300);
+    ">×</button>
+  </div>
+</div>
 <script>
 (function(){
   var buyers=[
@@ -1041,13 +1095,16 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
   function show(){
     var b=buyers[idx%buyers.length];idx++;
     elName.textContent=b.name+" just purchased this book";
-    elTime.textContent="⏱ "+b.ago;
-    el.style.display="flex";
-    el.style.animation="sp-in .4s ease";
+    elTime.textContent="🕐 "+b.ago;
+    el.style.display="block";
+    el.style.animation="sp-in .45s cubic-bezier(.22,.68,0,1.2)";
     clearTimeout(show._h);
-    show._h=setTimeout(function(){el.style.display="none";},5000);
+    show._h=setTimeout(function(){
+      el.style.animation="sp-out .35s ease forwards";
+      setTimeout(function(){el.style.display="none";el.style.animation="";},350);
+    },5500);
   }
-  setTimeout(function(){show();setInterval(show,12000);},6000);
+  setTimeout(function(){show();setInterval(show,13000);},7000);
 })();
 </script>
 </body>
