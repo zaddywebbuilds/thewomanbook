@@ -749,6 +749,13 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
         <input id="co-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="080 0000 0000" required>
         <span class="err" id="co-wa-err" hidden></span>
       </div>
+      <div class="fld">
+        <label for="co-phone" style="display:flex;align-items:baseline;gap:6px">
+          Phone number
+          <span style="font-size:10px;color:rgba(251,247,241,.4);font-weight:400;letter-spacing:.03em">(optional — in case I want to call you)</span>
+        </label>
+        <input id="co-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="If different from WhatsApp">
+      </div>
       <button class="btn w" type="submit" id="co-pay" style="font-size:1rem;padding:18px;letter-spacing:.01em">Get My Copy · ₦5,000</button>
       <p style="font-size:11px;color:rgba(251,247,241,.45);text-align:center;margin:10px 0 0;line-height:1.6;position:relative;z-index:2">Your download link goes to this email.<br>Card, bank transfer or USSD on the next screen.</p>
       <span class="err" id="co-form-err" hidden style="text-align:center;display:block"></span>
@@ -879,11 +886,12 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
 
   // Only fields that actually have a value are sent, so a direct visit
   // does not litter the Paystack record with blank source rows.
-  function buildCustomFields(phone){
+  function buildCustomFields(phone, callPhone){
     var fields = [
       { display_name: "Product", variable_name: "product", value: "The Woman He Never Wants to Lose" },
       { display_name: "WhatsApp", variable_name: "whatsapp", value: phone || "not given" }
     ];
+    if (callPhone) fields.push({ display_name: "Call number", variable_name: "call_phone", value: callPhone });
     var touch = {};
     try { touch = JSON.parse(localStorage.getItem("attribution") || "{}"); } catch (e) {}
 
@@ -913,6 +921,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
     var name  = "";
     var email = form.email.value.trim();
     var phone = (form.whatsapp ? form.whatsapp.value.trim() : "");
+    var callPhone = (form.phone ? form.phone.value.trim() : "");
     var ok = true;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
@@ -930,7 +939,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
       fetch("/api/lead", {
         method: "POST",
         headers: {"Content-Type":"application/json"},
-        body: JSON.stringify({ email: email, phone: phone })
+        body: JSON.stringify({ email: email, phone: phone, call_phone: callPhone })
       }).catch(function(){});
     } catch(e) {}
 
@@ -998,7 +1007,7 @@ footer{background:var(--ink);color:rgba(251,247,241,.42);padding:40px 0;text-ali
         firstName: parts[0],
         lastName: parts.slice(1).join(" "),
         phone: phone,
-        metadata: { custom_fields: buildCustomFields(phone) },
+        metadata: { custom_fields: buildCustomFields(phone, callPhone) },
         onSuccess: function(tx){
           window.location.href = "/thank-you?ref=" + encodeURIComponent(tx.reference);
         },
