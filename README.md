@@ -29,6 +29,11 @@ Set these in the Vercel dashboard under **Settings → Environment Variables**. 
 | `PAYSTACK_SECRET_KEY` | Your `sk_live_…` key from the Paystack dashboard. |
 | `DOWNLOAD_SIGNING_SECRET` | Any long random string. Generate with `openssl rand -base64 32`. |
 | `EBOOK_URL` | The private URL the PDF is stored at. Read server-side only. |
+| `BLOB_READ_WRITE_TOKEN` | Set automatically by Vercel Blob. Also stores the lead records. |
+| `RESEND_API_KEY` | Set automatically by the Resend integration. Without it, no email is sent and nothing else breaks. |
+| `MAIL_FROM` | The address email is sent from, e.g. `jennifer@yourdomain.com`. Must be at a domain verified in Resend. |
+| `SUPPORT_EMAIL` | Where replies go. Defaults to the address on the sales page. |
+| `SITE_URL` | Public origin used for links inside emails, e.g. `https://yourdomain.com`. Falls back to the Vercel production URL. |
 
 The public key (`pk_live_…`) is deliberately in `public/index.html`. Paystack public keys are designed to be visible; they cannot move money.
 
@@ -41,6 +46,46 @@ npx vercel blob put private/ebook.pdf
 ```
 
 Copy the URL it prints into `EBOOK_URL`.
+
+## Abandoned checkout follow-up
+
+When somebody submits the checkout form, `api/lead.js` stores a record in
+the private Blob store under `leads/`. When Paystack confirms a payment,
+`api/verify.js` marks that record converted and emails the download link.
+
+`api/followup.js` runs every hour as a private scheduled function — it has
+no public URL, so there is no `CRON_SECRET` to manage. It emails anyone who
+opened the checkout and did not pay: once at roughly an hour, once at
+roughly a day, then never again. Buyers are excluded, nobody gets the same
+message twice, and leads older than 14 days are left alone. Records expire
+from Blob after 90 days.
+
+The wording of all three emails is in `lib/messages.js` and can be edited
+without touching any logic.
+
+### Setting up sending
+
+Email is the one part that needs an account:
+
+```powershell
+npx vercel integration add resend/resend-email
+```
+
+That sets `RESEND_API_KEY`. Then verify a sending domain in the Resend
+dashboard and set `MAIL_FROM` to an address at it. **Resend will not send
+from a `*.vercel.app` address**, so this project needs its own domain
+before any email reaches a buyer.
+
+Until `RESEND_API_KEY` and `MAIL_FROM` are both set, every send is skipped
+with a log line. Payments, downloads and lead capture all work regardless.
+
+### Checking on it
+
+```powershell
+npx vercel schedules list
+npx vercel schedules executions list checkout-followup --since 7d
+npx vercel schedules invoke checkout-followup
+```
 
 ## Local development
 
@@ -55,3 +100,6 @@ npx vercel dev
 - [ ] One real NGN 5,000 purchase made end to end, then refunded from the Paystack dashboard
 - [ ] Footer links (Privacy, Terms, Refunds, Support) pointed somewhere real
 - [ ] A support email or WhatsApp number shown on `thank-you.html`
+- [ ] A domain bought and pointed at the project, then verified in Resend
+- [ ] `MAIL_FROM` set, and one test purchase confirming the receipt email arrives
+- [ ] A photograph of the author and one profile link in the author section

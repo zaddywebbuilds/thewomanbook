@@ -1,6 +1,9 @@
 import crypto from "node:crypto";
 import { reportPurchase as reportToMeta } from "../lib/capi.js";
 import { reportPurchase as reportToTikTok } from "../lib/tiktok.js";
+import { markConverted } from "../lib/leads.js";
+import { send } from "../lib/mail.js";
+import { receipt } from "../lib/messages.js";
 
 // Paystack reports amounts in kobo. NGN 5,000 = 500000.
 const EXPECTED_KOBO = 500000;
@@ -98,6 +101,29 @@ export default async function handler(req, res) {
       externalId: param("xid"),
     }),
   ]);
+
+  // Take the buyer off the follow-up list before anything else can go
+  // wrong. Chasing somebody who has already paid reads as incompetence
+  // and invites a refund, so this failing is worth a loud log.
+  try {
+    await markConverted({ email: customer.email, reference });
+  } catch (error) {
+    console.error("Could not mark the lead converted:", error);
+  }
+
+  // The page promises "download link sent to your email", and a buyer
+  // who closes the tab has nothing without it. Failure is logged, never
+  // surfaced: she already has the link on screen either way.
+  if (customer.email) {
+    const mail = await send({
+      to: customer.email,
+      ...receipt({ downloadUrl: `/api/download?t=${encodeURIComponent(token)}` }),
+      tags: [{ name: "kind", value: "receipt" }],
+    });
+    if (!mail.sent && mail.reason !== "no_api_key") {
+      console.error("Could not email the download link:", mail);
+    }
+  }
 
   if (!meta.sent && meta.reason !== "no_token") {
     console.error("Meta Conversions API did not accept the purchase:", meta);
