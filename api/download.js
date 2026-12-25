@@ -28,7 +28,7 @@ export default async function handler(req, res) {
 
   const expiresAt = Number(expiresRaw);
   if (!Number.isFinite(expiresAt) || Date.now() > expiresAt) {
-    return res.status(410).send("This download link has expired. Please contact support.");
+    return res.status(410).send("This download link has expired. Email jenniferogb@outlook.com and we will send you a new one.");
   }
 
   const expected = crypto
